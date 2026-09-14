@@ -1,5 +1,5 @@
 # Portfólio Stanley Vale 💻
-<img width="1468" height="799" alt="Screenshot_6" src="https://github.com/user-attachments/assets/3180c64c-ca80-48b0-ab92-110a0683caed" />
+<img width="1640" height="934" alt="Screenshot_3" src="https://github.com/user-attachments/assets/604a1187-c9f1-40b6-82d9-b6f30306503c" />
 
 Bem-vindo ao meu **Portfólio**!
 
