@@ -1,33 +1,49 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowUp, Download, Menu, Moon, Sun, X, PanelsTopLeft, Server, Workflow } from 'lucide-react'
+import { ArrowUp, Menu, Moon, Sun, X, Languages } from 'lucide-react'
 import '@fontsource-variable/dm-sans'
 import './style.css'
-import { navigation, resume } from './profile'
 import { Hero } from './Hero'
 import { Projects } from './Projects'
 import { Contact } from './Contact'
+import { Background } from './Background'
+import { LanguageContext, savePreference, useText, type Language } from './i18n'
 
-function Header() {
-  const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark')
+const navigation = [
+  ['home', 'Início', 'Home'],
+  ['sobre-mim', 'Sobre mim', 'About'],
+  ['trajetoria', 'Trajetória', 'Journey'],
+  ['habilidades', 'Habilidades', 'Skills'],
+  ['projetos', 'Projetos', 'Projects'],
+  ['contato', 'Contato', 'Contact'],
+]
+
+function Header({ changeLanguage }: { changeLanguage: () => void }) {
+  const t = useText()
+  const [dark, setDark] = useState(document.documentElement.dataset.theme !== 'light')
   const [open, setOpen] = useState(false)
   const [current, setCurrent] = useState('home')
 
   useEffect(() => {
     const sections = navigation.map(([id]) => document.getElementById(id)!)
     function trackSection() {
-      const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+      const range = document.documentElement.scrollHeight - window.innerHeight
       const active = sections.filter(
         (section) => section.getBoundingClientRect().top < window.innerHeight * 0.35,
       )
-      setCurrent(bottom ? 'contato' : (active.at(-1)?.id ?? 'home'))
+      setCurrent(window.scrollY >= range - 2 ? 'contato' : (active.at(-1)?.id ?? 'home'))
+      document.documentElement.style.setProperty(
+        '--progress',
+        String(window.scrollY / Math.max(range, 1)),
+      )
     }
     trackSection()
+    const observer = new ResizeObserver(trackSection)
+    observer.observe(document.body)
     window.addEventListener('scroll', trackSection, { passive: true })
-    window.addEventListener('resize', trackSection)
     return () => {
       window.removeEventListener('scroll', trackSection)
-      window.removeEventListener('resize', trackSection)
+      observer.disconnect()
     }
   }, [])
 
@@ -39,11 +55,7 @@ function Header() {
     const mode = dark ? 'light' : 'dark'
     document.documentElement.dataset.theme = mode
     setDark(!dark)
-    try {
-      localStorage.setItem('sv-theme', mode)
-    } catch {
-      /* Navegação sem armazenamento */
-    }
+    savePreference('sv-theme', mode)
   }
 
   return (
@@ -62,41 +74,48 @@ function Header() {
         <a
           href="#home"
           className="logo"
-          aria-label="Stanley Vale, início"
+          aria-label={t('Stanley Vale, início', 'Stanley Vale, home')}
           onClick={() => setOpen(false)}
         >
           SV<span>.</span>
         </a>
-        <nav className={open ? 'open' : ''} id="menu" aria-label="Navegação principal">
-          {navigation.map(([id, label]) => (
+        <nav className={open ? 'open' : ''} id="menu" aria-label={t('Navegação principal', 'Main menu')}>
+          {navigation.map(([id, pt, en]) => (
             <a
               key={id}
               href={'#' + id}
               aria-current={id === current ? 'location' : undefined}
               onClick={() => setOpen(false)}
             >
-              {label}
+              {t(pt, en)}
             </a>
           ))}
         </nav>
         <div className="bar-buttons">
           <button
+            className="language"
+            aria-label={t('Switch to English', 'Mudar para português')}
+            onClick={changeLanguage}
+          >
+            <Languages />
+            <span>PT</span> / <span>EN</span>
+          </button>
+          <button
             className="icon-button"
             onClick={switchTheme}
-            aria-label={dark ? 'Ativar tema claro' : 'Ativar tema escuro'}
+            aria-label={
+              dark ? t('Ativar tema claro', 'Light theme') : t('Ativar tema escuro', 'Dark theme')
+            }
           >
             {dark ? <Sun /> : <Moon />}
           </button>
-          <a className="btn solid" href={resume} download>
-            <Download /> Currículo
-          </a>
           <button
             id="toggle"
             className="icon-button"
             onClick={() => setOpen(!open)}
             aria-controls="menu"
             aria-expanded={open}
-            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+            aria-label={open ? t('Fechar menu', 'Close menu') : t('Abrir menu', 'Open menu')}
           >
             {open ? <X /> : <Menu />}
           </button>
@@ -106,111 +125,41 @@ function Header() {
   )
 }
 
-const experience = [
-  ['2025 — atual', 'Fatec Barueri', 'Graduação em Gestão da Tecnologia da Informação'],
-  ['Desde 2025', 'PavPlas', 'Analista de e-commerce freelance'],
-  ['2023 — 2024', 'TRE de São Paulo', 'Estágio administrativo e atendimento ao público'],
-  ['2022 — 2024', 'FIEB', 'Técnico em Informática'],
-]
-
-const skills = [
-  [
-    PanelsTopLeft,
-    'Front-end',
-    'Desenvolvo interfaces responsivas e organizo formulários, filtros e painéis em componentes reutilizáveis.',
-    'React, TypeScript, JavaScript, HTML, CSS, Tailwind e Bootstrap',
-  ],
-  [
-    Server,
-    'Back-end e dados',
-    'Crio APIs, defino permissões de acesso e organizo os dados que alimentam minhas aplicações.',
-    'Node.js, Express, Prisma, PostgreSQL, Java e Spring Boot',
-  ],
-  [
-    Workflow,
-    'Automação e IA',
-    'Conecto serviços, agendo tarefas e experimento interfaces de voz e consultas em linguagem natural.',
-    'Python, PyQt6, n8n, Docker, Gemini e Ollama',
-  ],
-] as const
-
-function Background() {
-  return (
-    <>
-      <section id="sobre-mim" aria-labelledby="about-title">
-        <div className="wrap block split">
-          <div>
-            <h2 id="about-title">
-              Sobre mim<span>.</span>
-            </h2>
-            <p>
-              Sou o Stanley, de Barueri, SP. Comecei a programar no curso técnico da FIEB, onde ajudei a
-              construir uma loja virtual de informática. Hoje estudo Gestão da Tecnologia da Informação
-              na Fatec Barueri.
-            </p>
-            <p>
-              Na PavPlas, cuidei do cadastro de produtos e dos anúncios de uma loja que passou de 100
-              vendas em menos de um ano. Hoje, quando desenvolvo um catálogo, penso tanto em quem procura
-              um produto quanto em quem precisa atualizar os preços.
-            </p>
-            <p>
-              Agora aprofundo meus estudos em Java e continuo desenvolvendo aplicações com React e
-              TypeScript.
-            </p>
-            <a className="btn outline" href={resume} download>
-              <Download /> Baixar currículo
-            </a>
-          </div>
-          <ol className="timeline">
-            {experience.map(([time, place, role]) => (
-              <li key={place}>
-                <small>{time}</small>
-                <h3>{place}</h3>
-                <p>{role}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      <section id="habilidades" className="wrap block" aria-labelledby="skills-title">
-        <h2 id="skills-title">
-          Habilidades<span>.</span>
-        </h2>
-        <div className="grid">
-          {skills.map(([Icon, title, description, tools]) => (
-            <div key={title} className="skill">
-              <Icon aria-hidden="true" />
-              <h3>{title}</h3>
-              <p>{description}</p>
-              <strong>{tools}</strong>
-            </div>
-          ))}
-        </div>
-      </section>
-    </>
-  )
-}
-
 function App() {
+  const [language, setLanguage] = useState<Language>(
+    document.documentElement.lang === 'en' ? 'en' : 'pt',
+  )
+  const en = language === 'en'
+  useEffect(() => {
+    document.documentElement.lang = en ? 'en' : 'pt-BR'
+    document.title = en
+      ? 'Stanley Vale — Full Stack Developer'
+      : 'Stanley Vale — Desenvolvedor Full Stack'
+  }, [en])
+  function switchLanguage() {
+    const next = en ? 'pt' : 'en'
+    savePreference('sv-language', next)
+    setLanguage(next)
+  }
   return (
-    <>
+    <LanguageContext.Provider value={language}>
       <a href="#projetos" className="skip">
-        Pular para projetos
+        {en ? 'Skip to projects' : 'Pular para projetos'}
       </a>
-      <Header />
+      <Header changeLanguage={switchLanguage} />
       <main>
         <Hero />
-        <Projects />
         <Background />
+        <Projects />
         <Contact />
       </main>
       <footer className="wrap">
         <span>© {new Date().getFullYear()} Stanley Vale</span>
         <a href="#home">
-          Voltar ao topo <ArrowUp />
+          {en ? 'Back to top' : 'Voltar ao topo'} <ArrowUp />
         </a>
       </footer>
-    </>
+    </LanguageContext.Provider>
   )
 }
 

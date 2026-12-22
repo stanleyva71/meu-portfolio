@@ -7,14 +7,6 @@ export const linkedin = 'https://www.linkedin.com/in/stanleyvale/'
 export const email = 'stanleyva71@gmail.com'
 export const resume = import.meta.env.BASE_URL + 'assets/CV-STANLEY.pdf'
 
-export const navigation = [
-  ['home', 'Início'],
-  ['projetos', 'Projetos'],
-  ['sobre-mim', 'Sobre mim'],
-  ['habilidades', 'Habilidades'],
-  ['contato', 'Contato'],
-]
-
 export const filters = ['Todos', 'Web', 'IA e automação', 'Java'] as const
 export type Filter = (typeof filters)[number]
 
