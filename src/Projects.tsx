@@ -22,6 +22,7 @@ import { projects, filters, github, type Filter, type Project } from './profile'
 import { LanguageContext, useText, savePreference } from './i18n'
 import { englishProjects } from './translations'
 import SpotlightCard from './bits/SpotlightCard'
+import { trackPointer, clearPointer } from './effects'
 import './projects.css'
 import { ProjectDemo } from './ProjectDemo'
 
@@ -428,6 +429,8 @@ export function Projects() {
             const project = localize(item, en)
             return (
               <article
+                onPointerMove={trackPointer}
+                onPointerLeave={clearPointer}
                 key={project.id}
                 className={demos && project.simulation ? 'card interactive' : 'card'}
               >

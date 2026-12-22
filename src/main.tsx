@@ -1,4 +1,6 @@
 import { StrictMode, useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { revealTheme, useScrollEffects } from './effects'
 import { createRoot } from 'react-dom/client'
 import { ArrowUp, Menu, Moon, Sun, X, Download } from 'lucide-react'
 import '@fontsource-variable/dm-sans'
@@ -104,7 +106,7 @@ function Header({ changeLanguage }: { changeLanguage: () => void }) {
           </button>
           <button
             className="icon-button"
-            onClick={switchTheme}
+            onClick={(event) => revealTheme(event.currentTarget, () => flushSync(switchTheme))}
             aria-label={
               dark ? t('Ativar tema claro', 'Light theme') : t('Ativar tema escuro', 'Dark theme')
             }
@@ -131,6 +133,7 @@ function Header({ changeLanguage }: { changeLanguage: () => void }) {
 }
 
 function App() {
+  useScrollEffects()
   const [language, setLanguage] = useState<Language>(
     document.documentElement.lang === 'en' ? 'en' : 'pt',
   )

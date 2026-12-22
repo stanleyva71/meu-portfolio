@@ -6,7 +6,14 @@
 
 Sou estudante de Gestão da Tecnologia da Informação na Fatec Barueri e técnico em Informática pela FIEB. Reuni aqui seis projetos de desenvolvimento web, Java, IA e automação. Cada projeto apresenta o problema, as escolhas técnicas e, quando disponível, o código ou a aplicação.
 
-[Prévia no celular](docs/celular.jpg) · [Grade de projetos](docs/projetos.jpg) · [Certificados](docs/certificados.jpg) · [Detalhes de um projeto](docs/projeto.jpg)
+[Modo código](docs/modo-codigo.jpg) · [Prévia no celular](docs/celular.jpg) · [Grade de projetos](docs/projetos.jpg) · [Certificados](docs/certificados.jpg) · [Detalhes de um projeto](docs/projeto.jpg)
+
+## Efeitos visuais
+
+- Passe o mouse pelo retrato para revelar os caracteres sob a lente. Clique, toque ou pressione Enter sobre **Modo código** para ver o efeito completo. **Ver retrato** restaura a ilustração.
+- O navegador calcula o desenho em caracteres uma vez, usando o brilho da imagem local. A lente move o recorte dessa camada. A imagem permanece no dispositivo.
+- A mudança entre temas começa no botão e se espalha pela página quando o navegador oferece suporte à View Transition API. Os cartões da galeria reagem ao cursor e as capas do JARVIS, da PavPlas e do fluxo de ofertas têm animações próprias.
+- Com a preferência do sistema por movimento reduzido, o retrato continua alternando por comando, sem lente automática, e a troca de tema é imediata.
 
 ## Experimente os projetos
 
@@ -47,6 +54,8 @@ O endereço local aparece no terminal. Para verificar a tipagem e compilar a ver
 | Arquivo | Conteúdo |
 | --- | --- |
 | [src/profile.ts](src/profile.ts) | Projetos, tecnologias, categorias e links |
+| [src/CodePortrait.tsx](src/CodePortrait.tsx) | Retrato em caracteres, lente e órbitas |
+| [src/effects.ts](src/effects.ts) e [src/motion.css](src/motion.css) | Interações, transição de tema e movimento |
 | [src/Hero.tsx](src/Hero.tsx) | Apresentação, retrato e tecnologias |
 | [src/main.tsx](src/main.tsx) | Navegação, tema e idioma |
 | [src/Certificates.tsx](src/Certificates.tsx) | Cursos, imagens de exemplo e visualização ampliada |
@@ -67,7 +76,7 @@ npx playwright install chromium
 npm test
 ```
 
-Os testes usam visualizações de computador e celular. Verificam a navegação, o currículo, o tema, o idioma, os certificados, os modos da galeria, as simulações, o histórico do navegador, os filtros, o foco do teclado, o zoom, o compartilhamento, a preferência por movimento reduzido e a recuperação após erro. As respostas do EmailJS são simuladas.
+Os testes usam visualizações de computador e celular. Verificam a navegação, o currículo, o modo código, a lente, a transição de tema, o idioma, os certificados, os modos da galeria, as simulações, o histórico do navegador, os filtros, o foco do teclado, o zoom, o compartilhamento, a preferência por movimento reduzido e a recuperação após erro. As respostas do EmailJS são simuladas.
 
 ## GitHub Pages
 

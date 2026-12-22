@@ -3,7 +3,9 @@ import { FaGithub, FaLinkedin, FaJava } from 'react-icons/fa6'
 import { PiHandWaving } from 'react-icons/pi'
 import { SiReact, SiTypescript, SiNodedotjs, SiPostgresql, SiPython, SiGit } from 'react-icons/si'
 import { github, linkedin, email } from './profile'
-import portrait from './images/stanley.webp'
+import { CodePortrait, Orbit } from './CodePortrait'
+import { trackPointer, clearPointer } from './effects'
+import './motion.css'
 import { useText } from './i18n'
 
 const technologies = [
@@ -17,10 +19,10 @@ const technologies = [
 ] as const
 
 function Portrait() {
-  const t = useText()
   return (
     <div className="portrait">
       <div className="halftone" />
+      <Orbit />
       <svg
         className="sketch"
         viewBox="0 0 540 510"
@@ -41,13 +43,8 @@ function Portrait() {
           <path d="M37 275l30 11m-8-46 23 23m-51 48 31-2" />
         </g>
       </svg>
-      <img
-        src={portrait}
-        alt={t('Retrato ilustrado de Stanley Vale', 'Illustrated portrait of Stanley Vale')}
-        fetchPriority="high"
-        width="970"
-        height="1170"
-      />
+      <CodePortrait />
+      <Orbit front />
     </div>
   )
 }
@@ -56,7 +53,8 @@ export function Hero() {
   const t = useText()
   return (
     <section id="home" aria-labelledby="name">
-      <div className="hero">
+      <div className="hero" onPointerMove={trackPointer} onPointerLeave={clearPointer}>
+        <div className="hero-light" aria-hidden="true" />
         <div className="wrap intro">
           <div className="intro-copy">
             <p className="greeting">

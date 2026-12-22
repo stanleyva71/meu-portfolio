@@ -262,3 +262,50 @@ test('menu de certificados, navegação entre modelos e retorno do foco', async 
       .toBeGreaterThan(0)
   }
 })
+
+test('modo código funciona com toque, teclado, troca de idioma e movimento reduzido', async ({
+  page,
+}) => {
+  const toggle = page.locator('.portrait-switch')
+  await expect(toggle).toBeEnabled()
+  await expect(toggle).toHaveAccessibleName('Modo código')
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  await toggle.hover()
+  await expect(toggle).not.toHaveAttribute('data-lens', 'true')
+  await expect(page.locator('.orbit-front .comet')).toHaveCSS('animation-name', 'none')
+  if (test.info().project.use.hasTouch) await toggle.tap()
+  else await toggle.press('Enter')
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  const canvas = toggle.locator('canvas')
+  await expect(canvas).toHaveCSS('clip-path', /170%/)
+  expect(
+    await canvas.evaluate(
+      (node: HTMLCanvasElement) =>
+        node.getContext('2d')!.getImageData(node.width / 2, node.height / 2, 1, 1).data[3],
+    ),
+  ).toBeGreaterThan(0)
+  await page.getByLabel('Switch to English').click()
+  await expect(toggle).toHaveAccessibleName('Show portrait')
+  await toggle.press('Space')
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  await expect(canvas).toHaveCSS('clip-path', /circle\(0%/)
+})
+
+test('lente do retrato, movimento da galeria e transição do tema', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.reload()
+  const toggle = page.locator('.portrait-switch')
+  await toggle.hover()
+  await expect(toggle).toHaveAttribute('data-lens', 'true')
+  await expect(toggle.locator('canvas')).toHaveCSS('clip-path', /17%/)
+  await page.mouse.move(3, 4)
+  await expect(toggle).not.toHaveAttribute('data-lens', 'true')
+  await page.getByLabel('Ativar tema claro').click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await expect(page.getByLabel('Ativar tema escuro')).toBeVisible()
+  const cover = page.locator('article').filter({ hasText: 'JARVIS' })
+  await cover.locator('h3').hover()
+  await expect(cover.locator('.core i')).toHaveCSS('animation-name', 'pulse-core')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(cover.locator('.core i')).toHaveCSS('animation-name', 'none')
+})
