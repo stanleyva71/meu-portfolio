@@ -309,3 +309,63 @@ test('lente do retrato, movimento da galeria e transição do tema', async ({ pa
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(cover.locator('.core i')).toHaveCSS('animation-name', 'none')
 })
+
+test('trajetória e habilidades preservam o conteúdo e reagem ao mouse e ao toque', async ({
+  page,
+}, testInfo) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.reload()
+  await expect(page.locator('.about-copy > div')).toHaveCount(3)
+  await expect(page.locator('.journey .panel')).toHaveCount(2)
+  await page.locator('.training summary').click()
+  await expect(page.locator('.training li').first()).toBeVisible()
+  await expect(page.locator('.tool-row')).toHaveCount(4)
+  await expect(page.locator('.tools li')).toHaveCount(19)
+  const tool = page.locator('.tools li').filter({ hasText: 'Tailwind' })
+  await tool.scrollIntoViewIfNeeded()
+  await expect(page.locator('#habilidades .light-wave')).toBeVisible()
+  if (testInfo.project.use.hasTouch) await tool.tap()
+  else await tool.hover()
+  await expect(tool).toHaveClass(/energized/)
+  await expect(page.locator('.skill-trace')).toBeVisible()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('.skill-trace')).toBeHidden()
+  const react = page.locator('.tools li').filter({ hasText: 'React' })
+  if (testInfo.project.use.hasTouch) await react.tap()
+  else await react.hover()
+  await expect(react).not.toHaveClass(/energized/)
+})
+
+test('filtros alinhados e modo código sobre o retrato em telas estreitas', async ({ page }) => {
+  await page.evaluate(() => document.fonts.ready)
+  for (const width of [320, 360, 396, 430]) {
+    await page.setViewportSize({ width, height: 844 })
+    const layout = await page.evaluate(() => {
+      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
+      const filters = Array.from(document.querySelectorAll('.filters button'), (el) =>
+        el.getBoundingClientRect(),
+      )
+      const photo = box('.portrait img')
+      const code = box('.portrait-switch canvas')
+      const count = box('.filter-count')
+      const controls = box('.view-tools')
+      return {
+        aligned:
+          filters.length === 4 &&
+          filters.every((f) => f.top === filters[0].top && f.left >= 0 && f.right <= innerWidth),
+        singleRow:
+          count.right < controls.left && count.top >= controls.top && count.bottom <= controls.bottom,
+        fits: document.documentElement.scrollWidth <= innerWidth,
+        sameFrame: ['x', 'y', 'width', 'height'].every(
+          (key) => Math.abs(photo.toJSON()[key] - code.toJSON()[key]) < 1,
+        ),
+      }
+    })
+    expect(layout, String(width)).toEqual({
+      aligned: true,
+      singleRow: true,
+      fits: true,
+      sameFrame: true,
+    })
+  }
+})

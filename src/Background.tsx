@@ -23,6 +23,8 @@ import {
 import { courses } from './Certificates'
 import { resume } from './profile'
 import { useText } from './i18n'
+import { LightWave, SkillRow } from './SectionEffects'
+import { trackPointer, clearPointer } from './effects'
 
 const skills = [
   [
@@ -126,6 +128,7 @@ export function Background() {
             {t('Sobre mim', 'About me')}
             <span>.</span>
           </h2>
+          <LightWave />
         </div>
         <div className="about-copy">
           <div>
@@ -162,7 +165,12 @@ export function Background() {
         </div>
         <div className="journey">
           {history.map(([Icon, label, items]) => (
-            <div key={label} className="panel">
+            <div
+              key={label}
+              className="panel"
+              onPointerMove={trackPointer}
+              onPointerLeave={clearPointer}
+            >
               <h3>
                 <Icon />
                 {label}
@@ -198,20 +206,11 @@ export function Background() {
             {t('Habilidades', 'Skills')}
             <span>.</span>
           </h2>
+          <LightWave />
         </div>
         <div className="panel">
           {skills.map(([label, tech]) => (
-            <div className="tool-row" key={label[0]}>
-              <h3>{t(label[0], label[1])}</h3>
-              <ul className="tools">
-                {tech.map(([Icon, name, color]) => (
-                  <li key={name}>
-                    <Icon color={color} aria-hidden="true" />
-                    {name}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <SkillRow key={label[0]} label={t(label[0], label[1])} tools={tech} />
           ))}
         </div>
       </section>

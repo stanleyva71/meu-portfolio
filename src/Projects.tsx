@@ -419,7 +419,8 @@ export function Projects() {
             </button>
             <a href={github + '?tab=repositories'} target="_blank" rel="noreferrer">
               <FaGithub />
-              {t('Ver mais no GitHub', 'More on GitHub')}
+              <span className="github-long">{t('Ver mais no GitHub', 'More on GitHub')}</span>
+              <span className="github-short">GitHub</span>
               <ArrowUpRight />
             </a>
           </div>

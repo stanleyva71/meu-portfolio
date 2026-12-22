@@ -99,11 +99,42 @@
   filter: drop-shadow(0 0 4px #ffba4f);
 }
 @media (max-width: 740px) {
+  .portrait img,
+  .code-layer {
+    left: 16%;
+    height: 98%;
+    bottom: -3%;
+  }
+  .portrait img {
+    filter: drop-shadow(-5px 0 12px #ffbc7538);
+  }
   .code-label {
-    left: 0;
-    bottom: 5%;
-    padding: 7px 11px;
+    left: -5%;
+    bottom: 48%;
+    min-height: 38px;
+    padding: 7px 10px;
     font-size: 12px;
+    gap: 5px;
+  }
+  .code-label svg {
+    width: 16px;
+  }
+  .sketch g:last-child {
+    display: none;
+  }
+  .orbit .arc {
+    opacity: 0.65;
+  }
+  .orbit .comet {
+    stroke-width: 2.5;
+  }
+  .sketch > path {
+    translate: 12px -16px;
+  }
+}
+@media (max-width: 365px) {
+  .code-label svg {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

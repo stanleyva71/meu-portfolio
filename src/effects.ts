@@ -25,6 +25,7 @@ export function useScrollEffects() {
         if (!isIntersecting) continue
         observer.unobserve(target)
         if (reduced() || target.matches(':focus-within')) continue
+        target.classList.add('in-view')
         target.animate(
           [
             { opacity: 0.18, translate: '0 22px' },
@@ -41,7 +42,7 @@ export function useScrollEffects() {
     })
     document
       .querySelectorAll(
-        '.section-title, .card, .journey .panel, .tool-row, .certificate-list li, #contato .split > *',
+        '.section-title, .card, .about-copy > div, .journey .panel, .tool-row, .certificate-list li, #contato .split > *',
       )
       .forEach((element) => observer.observe(element))
     return () => observer.disconnect()

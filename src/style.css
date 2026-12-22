@@ -1008,7 +1008,7 @@ footer a,
   }
   .portrait {
     width: min(91%, 410px);
-    margin: 14px auto 0;
+    margin: 12px auto 0;
   }
   .tech-strip ul {
     gap: 19px 6%;
@@ -1038,13 +1038,6 @@ footer a,
 
   .actions {
     gap: 9px;
-  }
-  .section-head .filters {
-    gap: 2px;
-  }
-  .section-head .filters button {
-    padding: 11px 12px;
-    font-size: 13px;
   }
   footer {
     font-size: 13px;
@@ -1098,9 +1091,6 @@ footer a,
   }
   .intro .btn svg {
     width: 15px;
-  }
-  .section-head .filters button {
-    padding-inline: 8px;
   }
   .tech-strip li {
     font-size: 13px;
