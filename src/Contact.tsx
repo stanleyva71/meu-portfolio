@@ -3,10 +3,7 @@ import { Mail, Phone, Send } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa6'
 import { github, linkedin, email } from './profile'
 
-import { useText } from './i18n'
-
 export function Contact() {
-  const t = useText()
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const busy = status === 'sending'
 
@@ -32,14 +29,11 @@ export function Contact() {
       <div className="wrap block split">
         <div>
           <h2 id="contact-title">
-            {t('Vamos conversar', 'Let’s talk')}
-            <span>?</span>
+            Vamos conversar<span>?</span>
           </h2>
           <p>
-            {t(
-              'Busco uma oportunidade de estágio em desenvolvimento de software. Se você tem uma vaga ou quer saber mais sobre um projeto, fale comigo.',
-              'I’m looking for a software development internship. Get in touch if you have an opening or would like to know more about a project.',
-            )}
+            Busco uma oportunidade de estágio em desenvolvimento de software. Se você tem uma vaga ou
+            quer saber mais sobre um projeto, fale comigo.
           </p>
           <div className="channels">
             <a href={'mailto:' + email}>
@@ -67,7 +61,7 @@ export function Contact() {
           }}
         >
           <label>
-            {t('Nome', 'Name')}
+            Nome
             <input
               required
               name="name"
@@ -78,7 +72,7 @@ export function Contact() {
             />
           </label>
           <label>
-            {t('E-mail', 'Email')}
+            E-mail
             <input
               required
               type="email"
@@ -89,7 +83,7 @@ export function Contact() {
             />
           </label>
           <label>
-            {t('Mensagem', 'Message')}
+            Mensagem
             <textarea
               required
               name="message"
@@ -97,27 +91,18 @@ export function Contact() {
               maxLength={3000}
               readOnly={busy}
               onChange={({ currentTarget }) =>
-                currentTarget.setCustomValidity(
-                  currentTarget.value.trim() ? '' : t('Digite sua mensagem.', 'Please enter a message.'),
-                )
+                currentTarget.setCustomValidity(currentTarget.value.trim() ? '' : 'Digite sua mensagem.')
               }
             />
           </label>
           <button className="btn primary" disabled={busy}>
-            {busy ? t('Enviando…', 'Sending…') : t('Enviar mensagem', 'Send message')} <Send />
+            {busy ? 'Enviando…' : 'Enviar mensagem'} <Send />
           </button>
           <div role="status">
-            {status === 'sent' &&
-              t(
-                'Mensagem enviada. Obrigado pelo contato!',
-                'Message sent. Thanks for getting in touch!',
-              )}
+            {status === 'sent' && 'Mensagem enviada. Obrigado pelo contato!'}
             {status === 'error' && (
               <>
-                {t(
-                  'Não foi possível enviar. Tente novamente ou escreva para',
-                  'Message could not be sent. Please try again or write to',
-                )}{' '}
+                Não foi possível enviar. Tente novamente ou escreva para{' '}
                 <a href={'mailto:' + email}>{email}</a>.
               </>
             )}
