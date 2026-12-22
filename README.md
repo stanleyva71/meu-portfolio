@@ -6,7 +6,7 @@
 
 Sou estudante de Gestão da Tecnologia da Informação na Fatec Barueri e técnico em Informática pela FIEB. Reuni aqui seis projetos de desenvolvimento web, Java, IA e automação. Cada projeto apresenta o problema, as escolhas técnicas e, quando disponível, o código ou a aplicação.
 
-[Prévia no celular](docs/celular.jpg) · [Grade de projetos](docs/projetos.jpg) · [Sobre mim](docs/sobre-mim.jpg) · [Habilidades](docs/habilidades.jpg) · [Certificados](docs/certificados.jpg) · [Detalhes de um projeto](docs/projeto.jpg)
+[Prévia no celular](docs/celular.jpg) · [Grade de projetos](docs/projetos.jpg) · [Certificados](docs/certificados.jpg) · [Detalhes de um projeto](docs/projeto.jpg)
 
 ## Experimente os projetos
 
@@ -17,12 +17,6 @@ As três simulações usam dados fictícios no navegador. Você pode reiniciá-l
 - **Controle de Estoque** — aumente a quantidade de mouses de duas para três unidades e veja o alerta de reposição desaparecer. Use **Abrir app** para acessar o sistema completo.
 - **PavPlas** — escolha as quantidades, revise o orçamento e volte para editar os itens.
 - **Ofertas no WhatsApp** — clique em **Simular envio**, desative **Produto disponível** e repita o teste para ver como a automação bloqueia uma oferta sem estoque.
-
-## Sobre mim e habilidades
-
-Os cartões de perfil, experiência e formação reúnem minha trajetória e os links para o currículo e o LinkedIn. Abra **Cursos e idiomas** para conferir as instituições e acessar a seção de certificados.
-
-Em **Habilidades**, filtre as tecnologias por área ou alterne entre a grade e a lista compacta. O link no fim de cada grupo abre um projeto relacionado. A descrição identifica as tecnologias usadas no exemplo. Ao fechar, você volta à seção com os filtros preservados.
 
 ## Certificados
 
@@ -56,8 +50,7 @@ O endereço local aparece no terminal. Para verificar a tipagem e compilar a ver
 | [src/Hero.tsx](src/Hero.tsx) | Apresentação, retrato e tecnologias |
 | [src/main.tsx](src/main.tsx) | Navegação, tema e idioma |
 | [src/Certificates.tsx](src/Certificates.tsx) | Cursos, imagens de exemplo e visualização ampliada |
-| [src/Background.tsx](src/Background.tsx) | Perfil, formação, experiência e cursos |
-| [src/Skills.tsx](src/Skills.tsx) e [src/background.css](src/background.css) | Grupos de habilidades, exemplos e estilos de ambas as seções |
+| [src/Background.tsx](src/Background.tsx) | Formação, experiência, cursos e habilidades |
 | [src/ProjectDemo.tsx](src/ProjectDemo.tsx) e [src/demos.css](src/demos.css) | Simulações locais e estilos da galeria |
 | [src/Projects.tsx](src/Projects.tsx) | Galeria, filtros e detalhes |
 | [src/translations.ts](src/translations.ts) | Descrições dos projetos em inglês |
@@ -74,7 +67,7 @@ npx playwright install chromium
 npm test
 ```
 
-Os testes usam visualizações de computador e celular. Verificam a navegação, o currículo, o tema, o idioma, os certificados, o perfil, os filtros de habilidades, os modos da galeria, as simulações, o histórico do navegador, os filtros, o foco do teclado, o zoom, o compartilhamento, a preferência por movimento reduzido e a recuperação após erro. As respostas do EmailJS são simuladas.
+Os testes usam visualizações de computador e celular. Verificam a navegação, o currículo, o tema, o idioma, os certificados, os modos da galeria, as simulações, o histórico do navegador, os filtros, o foco do teclado, o zoom, o compartilhamento, a preferência por movimento reduzido e a recuperação após erro. As respostas do EmailJS são simuladas.
 
 ## GitHub Pages
 

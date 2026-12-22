@@ -1,4 +1,5 @@
-:is(#projetos, #sobre-mim, #habilidades, #certificados) {
+#projetos,
+#certificados {
   --rule: color-mix(in srgb, var(--ink) 6%, transparent);
   background:
     linear-gradient(90deg, var(--rule) 1px, transparent 1px) center/64px 64px,
@@ -6,12 +7,11 @@
     var(--sky);
   border-block: 1px solid var(--line);
 }
-:is(#projetos, #sobre-mim, #habilidades, #certificados) .section-title {
+#projetos .section-title,
+#certificados .section-title {
   margin-bottom: 32px;
 }
 #projects-title,
-#about-title,
-#skills-title,
 #certificates-title {
   font-size: clamp(38px, 3.4vw, 50px);
 }
@@ -75,8 +75,7 @@
   border-color: var(--accent);
   color: #21160c;
 }
-.filter-count,
-.skill-count {
+.filter-count {
   font-size: 13px;
   color: var(--body);
 }
@@ -107,8 +106,7 @@
   .view-tools button {
     width: 35px;
   }
-  .filter-count,
-  .skill-count {
+  .filter-count {
     font-size: 12px;
   }
 }

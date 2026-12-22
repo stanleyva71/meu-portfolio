@@ -350,16 +350,13 @@ export function Projects() {
   const [filter, setFilter] = useState<Filter>('Todos')
   const [selected, setSelected] = useState(idFromLocation)
   const visible = projects.filter((project) => filter === 'Todos' || project.category === filter)
-  const [fromLink, setFromLink] = useState(false)
-  const browsable = fromLink ? projects : visible
-  const index = browsable.findIndex((item) => item.id === selected)
+  const index = visible.findIndex((item) => item.id === selected)
   const titles = ['All', 'Web', 'AI & automation', 'Java']
 
   useEffect(() => {
     function followHash() {
       const id = idFromLocation()
-      setFromLink(Boolean(id && !history.state?.projectFilter))
-      if (id && history.state?.projectFilter) setFilter(history.state.projectFilter)
+      if (id) setFilter(history.state?.projectFilter ?? 'Todos')
       setSelected(id)
     }
     window.addEventListener('hashchange', followHash)
@@ -372,7 +369,7 @@ export function Projects() {
     setSelected(id)
   }
   function close() {
-    if (fromLink || history.state?.projectFilter) {
+    if (history.state?.projectFilter) {
       history.back()
       return
     }
@@ -485,12 +482,10 @@ export function Projects() {
         </div>
         {index !== -1 && (
           <Details
-            project={localize(browsable[index], en)}
+            project={localize(visible[index], en)}
             position={index}
-            count={browsable.length}
-            move={(offset) =>
-              select(browsable[(index + offset + browsable.length) % browsable.length].id)
-            }
+            count={visible.length}
+            move={(offset) => select(visible[(index + offset + visible.length) % visible.length].id)}
             close={close}
           />
         )}
