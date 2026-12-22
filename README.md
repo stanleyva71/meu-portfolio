@@ -6,12 +6,20 @@
 
 Sou estudante de Gestão da Tecnologia da Informação na Fatec Barueri e técnico em Informática pela FIEB. Reuni aqui seis projetos de desenvolvimento web, Java, IA e automação. Cada projeto apresenta o problema, as escolhas técnicas e, quando disponível, o código ou a aplicação.
 
-[Prévia no celular](docs/celular.jpg) · [Detalhes de um projeto](docs/projeto.jpg)
+[Prévia no celular](docs/celular.jpg) · [Galeria interativa](docs/projetos.jpg) · [Detalhes de um projeto](docs/projeto.jpg)
+
+## Experimente os projetos
+
+As três simulações usam dados fictícios no navegador. Você pode reiniciá-las pelo ícone de seta circular. Nenhum pedido ou mensagem é enviado durante as simulações.
+
+- **Controle de Estoque** — aumente a quantidade de mouses de duas para três unidades e veja o alerta de reposição desaparecer. Use **Abrir app** para acessar o sistema completo.
+- **PavPlas** — escolha as quantidades, revise o orçamento e volte para editar os itens.
+- **Ofertas no WhatsApp** — clique em **Simular envio**, desative **Produto disponível** e repita o teste para ver como a automação bloqueia uma oferta sem estoque.
 
 ## Navegação
 
 - Use **PT / EN** para alternar o idioma. O site salva o tema e o idioma no navegador. O currículo continua em português.
-- Em **Projetos**, filtre os cartões por área e abra um projeto para conhecer o desafio, a solução, o fluxo e as tecnologias. As setas do teclado alternam os projetos. Escape fecha o zoom ou a janela.
+- Em **Projetos**, filtre os cartões por área e abra um projeto para conhecer o desafio, a solução, o fluxo e as tecnologias. As setas do teclado alternam os projetos. Voltar e Avançar no navegador preservam a categoria selecionada. Escape fecha o zoom ou a janela.
 - Use **Copiar link** para compartilhar um projeto específico. O endereço termina em `#projetos/` seguido do identificador do projeto.
 - A capa preserva a marca Stanley.dev, o retrato ilustrado e a diagonal em tons de cobre e dourado. A apresentação dos projetos tem como referência o [portfólio de Matheus Abib](https://matheus-abib-portfolio.netlify.app/).
 
@@ -34,6 +42,7 @@ O endereço local aparece no terminal. Para verificar a tipagem e compilar a ver
 | [src/Hero.tsx](src/Hero.tsx) | Apresentação, retrato e tecnologias |
 | [src/main.tsx](src/main.tsx) | Navegação, tema e idioma |
 | [src/Background.tsx](src/Background.tsx) | Formação, experiência, cursos e habilidades |
+| [src/ProjectDemo.tsx](src/ProjectDemo.tsx) e [src/demos.css](src/demos.css) | Simulações locais e estilos da galeria |
 | [src/Projects.tsx](src/Projects.tsx) | Galeria, filtros e detalhes |
 | [src/translations.ts](src/translations.ts) | Descrições dos projetos em inglês |
 | [src/Contact.tsx](src/Contact.tsx) | Formulário e integração com EmailJS |
@@ -49,7 +58,7 @@ npx playwright install chromium
 npm test
 ```
 
-Os testes usam visualizações de computador e celular. Verificam a navegação, o currículo, o tema, o idioma, os filtros, o foco do teclado, o zoom, o compartilhamento, a preferência por movimento reduzido e a recuperação após erro. As respostas do EmailJS são simuladas.
+Os testes usam visualizações de computador e celular. Verificam a navegação, o currículo, o tema, o idioma, as simulações, o histórico do navegador, os filtros, o foco do teclado, o zoom, o compartilhamento, a preferência por movimento reduzido e a recuperação após erro. As respostas do EmailJS são simuladas.
 
 ## GitHub Pages
 

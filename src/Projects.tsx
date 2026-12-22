@@ -19,6 +19,7 @@ import { LanguageContext, useText } from './i18n'
 import { englishProjects } from './translations'
 import SpotlightCard from './bits/SpotlightCard'
 import './projects.css'
+import { ProjectDemo } from './ProjectDemo'
 
 function Cover({ project }: { project: Project }) {
   return (
@@ -146,7 +147,7 @@ function Details({ project, position, count, move, close }: DetailProps) {
         else close()
       }}
       onKeyDown={(e) => {
-        if (e.target instanceof HTMLInputElement || zoom) return
+        if (e.target instanceof HTMLInputElement || zoom || e.altKey || e.metaKey || e.ctrlKey) return
         if (e.key === 'ArrowLeft') move(-1)
         if (e.key === 'ArrowRight') move(1)
       }}
@@ -243,7 +244,7 @@ function Details({ project, position, count, move, close }: DetailProps) {
                   {t('Ver código', 'Source code')}
                 </a>
               ) : (
-                <a className="btn solid" href="#contato" onClick={close}>
+                <a className="btn solid" href="#contato">
                   {t('Conversar sobre o projeto', 'Ask me about this project')}
                   <ArrowUpRight />
                 </a>
@@ -268,17 +269,23 @@ export function Projects() {
   useEffect(() => {
     function followHash() {
       const id = idFromLocation()
-      if (id) setFilter('Todos')
+      if (id) setFilter(history.state?.projectFilter ?? 'Todos')
       setSelected(id)
     }
     window.addEventListener('hashchange', followHash)
     return () => window.removeEventListener('hashchange', followHash)
   }, [])
   function select(id: string) {
-    history.replaceState(null, '', '#projetos/' + id)
+    const url = '#projetos/' + id
+    if (selected) history.replaceState(history.state, '', url)
+    else history.pushState({ projectFilter: filter }, '', url)
     setSelected(id)
   }
   function close() {
+    if (history.state?.projectFilter) {
+      history.back()
+      return
+    }
     history.replaceState(null, '', '#projetos')
     setSelected(undefined)
     const section = document.getElementById('projetos')!
@@ -301,11 +308,17 @@ export function Projects() {
             ))}
           </div>
         </div>
-        <div className="grid" aria-live="polite">
+        <span className="filter-count" aria-live="polite">
+          {t(
+            `${visible.length} de ${projects.length} projetos`,
+            `${visible.length} of ${projects.length} projects`,
+          )}
+        </span>
+        <div className="grid">
           {visible.map((item) => {
             const project = localize(item, en)
             return (
-              <article key={project.id} className="card">
+              <article key={project.id} className={project.simulation ? 'card interactive' : 'card'}>
                 <SpotlightCard
                   className="tile"
                   intensity={0.12}
@@ -314,7 +327,11 @@ export function Projects() {
                   proximity={0}
                   flare={false}
                 >
-                  <Cover project={project} />
+                  {project.simulation ? (
+                    <ProjectDemo kind={project.simulation} name={project.name} />
+                  ) : (
+                    <Cover project={project} />
+                  )}
                   <div className="card-body">
                     <small>{project.kind}</small>
                     <h3>
@@ -325,6 +342,30 @@ export function Projects() {
                     </h3>
                     <p>{project.summary}</p>
                     <Tags project={project} limit={3} />
+                    <div className="card-links">
+                      {project.repo ? (
+                        <a
+                          href={github + '/' + project.repo}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={t('Código de ', 'Source for ') + project.name}
+                        >
+                          <FaGithub />
+                          {t('Código', 'Source')}
+                        </a>
+                      ) : (
+                        <a href="#contato">
+                          {t('Conversar sobre o projeto', 'Ask about the project')}
+                          <ArrowUpRight />
+                        </a>
+                      )}
+                      {project.demo && (
+                        <a href={project.demo} target="_blank" rel="noreferrer">
+                          {t('Abrir app', 'Live app')}
+                          <ArrowUpRight />
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </SpotlightCard>
               </article>

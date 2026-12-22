@@ -1,3 +1,4 @@
+import type { Simulation } from './ProjectDemo'
 import estoque from './images/estoque.webp'
 import motherboard from './images/motherboard.webp'
 import password from './images/password.png'
@@ -22,11 +23,13 @@ export interface Project {
   image?: string
   repo?: string
   demo?: string
+  simulation?: Simulation
 }
 
 export const projects: Project[] = [
   {
     id: 'estoque',
+    simulation: 'estoque',
     name: 'Controle de Estoque',
     category: 'Web',
     kind: 'Aplicação full stack',
@@ -55,18 +58,6 @@ export const projects: Project[] = [
     repo: 'JARVAN',
   },
   {
-    id: 'pavplas',
-    name: 'PavPlas',
-    category: 'Web',
-    kind: 'Projeto em equipe · TCC',
-    summary: 'Catálogo industrial com busca, carrinho de orçamento e área administrativa.',
-    context:
-      'Em um catálogo estático, cada mudança de produto exige editar o site. No nosso TCC, buscamos facilitar a atualização do catálogo e organizar os pedidos de orçamento.',
-    solution:
-      'Trabalhei com a equipe no fluxo comercial. O cliente filtra os produtos, reúne os itens no carrinho e solicita um orçamento. Uma API separa a interface em React dos dados em PostgreSQL e a equipe administra o catálogo em uma área autenticada.',
-    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Supabase'],
-  },
-  {
     id: 'motherboard',
     name: 'Motherboard',
     category: 'Web',
@@ -81,6 +72,33 @@ export const projects: Project[] = [
     repo: 'motherboard-ecommerce',
   },
   {
+    id: 'pavplas',
+    simulation: 'pavplas',
+    name: 'PavPlas',
+    category: 'Web',
+    kind: 'Projeto em equipe · TCC',
+    summary: 'Catálogo industrial com busca, carrinho de orçamento e área administrativa.',
+    context:
+      'Em um catálogo estático, cada mudança de produto exige editar o site. No nosso TCC, buscamos facilitar a atualização do catálogo e organizar os pedidos de orçamento.',
+    solution:
+      'Trabalhei com a equipe no fluxo comercial. O cliente filtra os produtos, reúne os itens no carrinho e solicita um orçamento. Uma API separa a interface em React dos dados em PostgreSQL e a equipe administra o catálogo em uma área autenticada.',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Supabase'],
+  },
+  {
+    id: 'ofertas',
+    simulation: 'ofertas',
+    name: 'Ofertas no WhatsApp',
+    category: 'IA e automação',
+    kind: 'Automação de vendas',
+    summary: 'Fluxo que agenda ofertas e interrompe o envio quando o produto fica indisponível.',
+    context:
+      'Divulgar ofertas manualmente exige repetir o mesmo trabalho ao longo do dia. E, se o produto acabar, é preciso lembrar de suspender a divulgação.',
+    solution:
+      'O n8n consulta a disponibilidade antes de montar a mensagem com imagem, preço e descrição. A Evolution API faz o envio aos grupos configurados. O fluxo roda em contêineres Docker.',
+    stack: ['n8n', 'Docker', 'PostgreSQL', 'Redis', 'Evolution API'],
+    repo: 'projeto-n8n-automacao-vendas',
+  },
+  {
     id: 'password',
     name: 'Password Game',
     category: 'Java',
@@ -93,18 +111,5 @@ export const projects: Project[] = [
     stack: ['Java', 'Swing', 'POO'],
     image: password,
     repo: 'password-game',
-  },
-  {
-    id: 'ofertas',
-    name: 'Ofertas no WhatsApp',
-    category: 'IA e automação',
-    kind: 'Automação de vendas',
-    summary: 'Fluxo que agenda ofertas e interrompe o envio quando o produto fica indisponível.',
-    context:
-      'Divulgar ofertas manualmente exige repetir o mesmo trabalho ao longo do dia. E, se o produto acabar, é preciso lembrar de suspender a divulgação.',
-    solution:
-      'O n8n consulta a disponibilidade antes de montar a mensagem com imagem, preço e descrição. A Evolution API faz o envio aos grupos configurados. O fluxo roda em contêineres Docker.',
-    stack: ['n8n', 'Docker', 'PostgreSQL', 'Redis', 'Evolution API'],
-    repo: 'projeto-n8n-automacao-vendas',
   },
 ]

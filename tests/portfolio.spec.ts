@@ -36,7 +36,7 @@ test('filtros e retorno do foco ao fechar um projeto', async ({ page }) => {
     await expect(page.getByRole('article')).toHaveCount(count)
   }
   for (const card of await page.getByRole('article').all()) {
-    const button = card.getByRole('button')
+    const button = card.locator('h3 button')
     await button.click()
     await expect(page.getByRole('dialog')).toHaveAccessibleName(await button.innerText())
     await page.keyboard.press('Escape')
@@ -122,4 +122,79 @@ test('contato copia o mesmo endereço que o link de e-mail', async ({ page, cont
   await expect(page.getByText('Copiado')).toBeVisible()
   const value = await page.evaluate(() => navigator.clipboard.readText())
   await expect(page.locator('.email-line a')).toHaveAttribute('href', 'mailto:' + value)
+})
+
+test('estoque permite simular reposição, zerar o saldo e reiniciar', async ({ page }) => {
+  const panel = page.locator('.sample-estoque')
+  const increase = panel.getByRole('button', { name: 'Aumentar Mouse' })
+  const decrease = panel.getByRole('button', { name: 'Diminuir Mouse' })
+  await expect(panel).toContainText('Repor')
+  await increase.click()
+  await expect(panel).toContainText('Estoque em dia')
+  await expect(panel).toContainText('16 un.')
+  for (let i = 0; i < 3; i++) await decrease.click()
+  await expect(decrease).toBeDisabled()
+  await panel.getByRole('button', { name: 'Reiniciar simulação' }).click()
+  await expect(panel).toContainText('15 un.')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+})
+
+test('o carrinho mantém as quantidades na revisão e impede pedidos vazios', async ({ page }) => {
+  const panel = page.locator('.sample-pavplas')
+  await panel.getByRole('button', { name: 'Diminuir Placa' }).click()
+  await panel.getByText('Revisar orçamento').click()
+  await expect(panel.locator('li')).toHaveCount(2)
+  await expect(panel).toContainText('2 un.')
+  await panel.getByText('Editar itens').click()
+  await panel.getByRole('button', { name: 'Diminuir Placa' }).click()
+  await panel.getByRole('button', { name: 'Diminuir Bandeja' }).click()
+  await expect(panel.getByText('Adicione um item')).toBeDisabled()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+})
+
+test('simulação de ofertas respeita disponibilidade, idioma e não faz envios reais', async ({
+  page,
+}) => {
+  const panel = page.locator('.sample-ofertas')
+  const posts: string[] = []
+  page.on('request', (request) => {
+    if (request.method() === 'POST') posts.push(request.url())
+  })
+  await panel.getByText('Simular envio').click()
+  await expect(panel).toContainText('Prévia da oferta')
+  await panel.getByRole('switch').click()
+  await panel.getByText('Simular envio').click()
+  await expect(panel).toContainText('Envio bloqueado')
+  await page.getByLabel('Switch to English').click()
+  await expect(panel).toContainText('Delivery blocked')
+  await panel.getByLabel('Reset simulation').click()
+  await expect(panel.getByRole('switch')).toBeChecked()
+  expect(posts).toEqual([])
+})
+
+test('Voltar e Avançar preservam a categoria e o último projeto aberto', async ({ page }) => {
+  await page.goto('/#projetos')
+  await page.getByRole('button', { name: 'Web', exact: true }).click()
+  await page.getByRole('button', { name: 'Controle de Estoque' }).click()
+  await page.keyboard.press('ArrowRight')
+  await expect(page.getByRole('dialog')).toHaveAccessibleName('Motherboard')
+  await page.goBack()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.getByRole('article')).toHaveCount(3)
+  await page.goForward()
+  await expect(page.getByRole('dialog')).toHaveAccessibleName('Motherboard')
+  await expect(page.getByRole('article')).toHaveCount(3)
+})
+
+test('a galeria expõe os cinco repositórios públicos, o app e o contato do TCC', async ({ page }) => {
+  await expect(page.locator('article a[href^="https://github.com/stanleyva71/"]')).toHaveCount(5)
+  await expect(page.getByRole('link', { name: 'Abrir app' })).toHaveAttribute(
+    'href',
+    'https://controle-estoque-react-roan.vercel.app/',
+  )
+  await page.getByRole('button', { name: 'PavPlas' }).click()
+  await page.getByRole('dialog').getByRole('link', { name: 'Conversar sobre o projeto' }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page).toHaveURL(/#contato$/)
+  await expect(page.locator('#contato')).toBeInViewport()
 })
