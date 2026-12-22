@@ -309,8 +309,11 @@ footer svg {
   inset: 0;
   z-index: -1;
 }
-.hero::before {
+.hero::before,
+.terminal-rain {
   clip-path: polygon(74% 0, 100% 0, 100% 100%, 34% 100%);
+}
+.hero::before {
   background: url('./images/grain.svg'), linear-gradient(130deg, #814e45 25%, #bd815f 60%, #ffcd8b 100%);
   background-blend-mode: soft-light;
 }
@@ -820,7 +823,8 @@ footer a,
     width: 120%;
     margin-left: -7%;
   }
-  .hero:before {
+  .hero:before,
+  .terminal-rain {
     clip-path: polygon(76% 0, 100% 0, 100% 100%, 38% 100%);
   }
   .hero:after {
@@ -930,7 +934,8 @@ footer a,
     justify-content: center;
     font-size: 21px;
   }
-  .hero:before {
+  .hero:before,
+  .terminal-rain {
     clip-path: polygon(100% 47%, 100% 100%, 0% 100%, 0 97%);
   }
   .logo {
@@ -1082,7 +1087,8 @@ footer a,
   .tools {
     grid-template-columns: repeat(3, 1fr);
   }
-  .hero:before {
+  .hero:before,
+  .terminal-rain {
     clip-path: polygon(100% 53%, 100% 100%, 0% 100%, 0 98%);
   }
   .intro .btn {

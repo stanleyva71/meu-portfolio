@@ -369,3 +369,38 @@ test('filtros alinhados e modo código sobre o retrato em telas estreitas', asyn
     })
   }
 })
+
+test('chuva da capa acompanha o modo código e pausa com movimento reduzido', async ({ page }) => {
+  const rain = page.locator('.terminal-rain canvas')
+  const toggle = page.locator('.portrait-switch')
+  await expect(toggle).toBeEnabled()
+  await expect(rain).toHaveCSS('pointer-events', 'none')
+  const changed = () =>
+    rain.evaluate(async (el: HTMLCanvasElement) => {
+      const snapshot = el.toDataURL()
+      await new Promise((resolve) => setTimeout(resolve, 180))
+      return snapshot !== el.toDataURL()
+    })
+  await expect
+    .poll(() =>
+      rain.evaluate((el: HTMLCanvasElement) => {
+        const { data } = el.getContext('2d')!.getImageData(0, 0, el.width, el.height)
+        return data.some((value, i) => i % 4 === 3 && value > 80)
+      }),
+    )
+    .toBe(true)
+  await page.locator('.code-label').click()
+  await expect(rain).toHaveCSS('opacity', '1')
+  expect(await changed()).toBe(false)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect.poll(changed).toBe(true)
+  await page.evaluate(() => document.querySelector('#contato')!.scrollIntoView({ behavior: 'instant' }))
+  await expect(rain).not.toBeInViewport()
+  await expect.poll(changed).toBe(false)
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await expect.poll(changed).toBe(true)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect.poll(changed).toBe(false)
+  await toggle.press('Enter')
+  await expect(rain).not.toHaveCSS('opacity', '1')
+})

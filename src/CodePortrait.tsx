@@ -40,11 +40,12 @@ function renderCode(image: HTMLImageElement, canvas: HTMLCanvasElement) {
   return true
 }
 
-export function CodePortrait() {
+export type CodeMode = { active: boolean; onToggle: () => void }
+
+export function CodePortrait({ active, onToggle }: CodeMode) {
   const t = useText()
   const canvas = useRef<HTMLCanvasElement>(null)
   const [ready, setReady] = useState(false)
-  const [active, setActive] = useState(false)
   function follow(event: PointerEvent<HTMLButtonElement>) {
     if (
       event.pointerType !== 'mouse' ||
@@ -87,7 +88,7 @@ export function CodePortrait() {
         onPointerLeave={(event) => delete event.currentTarget.dataset.lens}
         onClick={(event) => {
           delete event.currentTarget.dataset.lens
-          setActive(!active)
+          onToggle()
         }}
       >
         <span className="code-layer" aria-hidden="true">

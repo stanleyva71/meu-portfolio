@@ -1,9 +1,11 @@
+import { useState } from 'react'
+import { TerminalRain } from './TerminalRain'
 import { ArrowDown, Mail, MapPin } from 'lucide-react'
 import { FaGithub, FaLinkedin, FaJava } from 'react-icons/fa6'
 import { PiHandWaving } from 'react-icons/pi'
 import { SiReact, SiTypescript, SiNodedotjs, SiPostgresql, SiPython, SiGit } from 'react-icons/si'
 import { github, linkedin, email } from './profile'
-import { CodePortrait, Orbit } from './CodePortrait'
+import { CodePortrait, Orbit, type CodeMode } from './CodePortrait'
 import { trackPointer, clearPointer } from './effects'
 import './motion.css'
 import { useText } from './i18n'
@@ -18,7 +20,7 @@ const technologies = [
   [SiGit, 'Git'],
 ] as const
 
-function Portrait() {
+function Portrait(props: CodeMode) {
   return (
     <div className="portrait">
       <div className="halftone" />
@@ -43,7 +45,7 @@ function Portrait() {
           <path d="M37 275l30 11m-8-46 23 23m-51 48 31-2" />
         </g>
       </svg>
-      <CodePortrait />
+      <CodePortrait {...props} />
       <Orbit front />
     </div>
   )
@@ -51,9 +53,16 @@ function Portrait() {
 
 export function Hero() {
   const t = useText()
+  const [active, setActive] = useState(false)
   return (
     <section id="home" aria-labelledby="name">
-      <div className="hero" onPointerMove={trackPointer} onPointerLeave={clearPointer}>
+      <div
+        className="hero"
+        data-code={active}
+        onPointerMove={trackPointer}
+        onPointerLeave={clearPointer}
+      >
+        <TerminalRain active={active} />
         <div className="hero-light" aria-hidden="true" />
         <div className="wrap intro">
           <div className="intro-copy">
@@ -107,7 +116,7 @@ export function Hero() {
               </span>
             </div>
           </div>
-          <Portrait />
+          <Portrait active={active} onToggle={() => setActive(!active)} />
         </div>
       </div>
       <div className="tech-strip">

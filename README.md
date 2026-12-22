@@ -11,6 +11,7 @@ Sou estudante de Gestão da Tecnologia da Informação na Fatec Barueri e técni
 ## Efeitos visuais
 
 - Passe o mouse pelo retrato para revelar os caracteres sob a lente. Clique, toque ou pressione Enter sobre **Modo código** para ver o efeito completo. **Ver retrato** restaura a ilustração.
+- A diagonal da capa traz uma chuva de caracteres em duas camadas com rastros em `#f4b577`. A prévia para em poucos segundos. **Modo código** mantém a chuva em movimento até você voltar ao retrato. A animação pausa fora da tela, em abas ocultas ou com a preferência de movimento reduzido. Implementação própria em React e Canvas, inspirada no [Terminal Rain do React Bits](https://pro.reactbits.dev/docs/components/terminal-rain).
 - O navegador calcula o desenho em caracteres uma vez, usando o brilho da imagem local. A lente move o recorte dessa camada. A imagem permanece no dispositivo.
 - A mudança entre temas começa no botão e se espalha pela página quando o navegador oferece suporte à View Transition API. Os cartões da galeria reagem ao cursor e as capas do JARVIS, da PavPlas e do fluxo de ofertas têm animações próprias.
 - Em **Sobre mim**, a linha do tempo se acende ao entrar na tela. Mova o mouse sobre a trajetória para iluminar cada etapa.
