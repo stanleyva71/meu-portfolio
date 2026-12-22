@@ -1,70 +1,46 @@
-# Portfólio Stanley Vale 💻
-<img width="1640" height="934" alt="Screenshot_3" src="https://github.com/user-attachments/assets/604a1187-c9f1-40b6-82d9-b6f30306503c" />
+# Stanley Vale • Portfólio
 
-Bem-vindo ao meu **Portfólio**!
+[Visitar o portfólio](https://stanleyva71.github.io/meu-portfolio/) · [LinkedIn](https://www.linkedin.com/in/stanleyvale/) · [GitHub](https://github.com/stanleyva71)
 
-Um **portfólio** moderno, desenvolvido para apresentar meus projetos, habilidades e experiências como desenvolvedor front-end utilizando **HTML, CSS, JavaScript e Bootstrap**.
+![Página inicial do portfólio de Stanley Vale](docs/portfolio.jpg)
 
-O projeto é totalmente **responsivo**, moderno e otimizado para computadores, tablets e dispositivos móveis.
+Sou estudante de Gestão da Tecnologia da Informação na Fatec Barueri e técnico em Informática pela FIEB. Reuni aqui seis projetos de desenvolvimento web, Java, IA e automação. Cada projeto apresenta o problema, as escolhas técnicas e, quando disponível, o código ou a aplicação.
 
----
+## Como executar
 
-## 🌟 Seções do Site
+Use Node.js 22.12+ ou 24 LTS e npm. Na raiz do repositório, execute
 
-- **Home**: Apresentação pessoal com animações e introdução
+```sh
+npm ci
+npm run dev
+```
 
-- **Sobre Mim**: Informações sobre minha trajetória, tecnologias e objetivos
+O endereço local aparece no terminal. Para verificar a tipagem e compilar a versão de produção, use `npm run build`. Para conferir o resultado em `dist/`, use `npm run preview`.
 
-- **Habilidades**: Tecnologias e ferramentas que utilizo no desenvolvimento
+## Como editar
 
-- **Projetos**: Projetos desenvolvidos com descrição, preview e tecnologias utilizadas
+| Arquivo | Conteúdo |
+| --- | --- |
+| [src/profile.ts](src/profile.ts) | Projetos, tecnologias, categorias e links |
+| [src/Hero.tsx](src/Hero.tsx) | Apresentação, retrato e tecnologias |
+| [src/main.tsx](src/main.tsx) | Navegação, formação, experiência e habilidades |
+| [src/Contact.tsx](src/Contact.tsx) | Formulário e integração com EmailJS |
+| [src/public/assets/CV-STANLEY.pdf](src/public/assets/CV-STANLEY.pdf) | Currículo |
+| [src/style.css](src/style.css) e [src/projects.css](src/projects.css) | Temas, responsividade e estilos dos projetos |
 
-- **Serviços**: Serviços oferecidos como desenvolvimento front-end e criação de interfaces modernas
+O formulário usa a chave pública do EmailJS e os campos `name`, `email` e `message`. Para reutilizar o projeto, configure os identificadores do seu serviço e modelo em `src/Contact.tsx`. Mantenha chaves privadas fora do navegador.
 
-- **Contato**: Formulário de contato funcional e links para redes sociais
+## Testes
 
-- **Rodapé**: Navegação rápida e redes sociais
+```sh
+npx playwright install chromium
+npm test
+```
 
----
+Os testes usam visualizações de computador e celular. Verificam a navegação, o currículo, a persistência do tema, os filtros, o foco do teclado e a recuperação após erro. As respostas do EmailJS são simuladas.
 
-## ⚡ Recursos
+## GitHub Pages
 
-- Tema escuro moderno
-- Design elegante e minimalista
-- Interface totalmente responsiva
-- Navegação suave entre seções
-- Efeitos hover e animações modernas
-- Scroll indicator animado
-- Cards interativos
-- Formulário com validação
-- Ícones e efeitos visuais modernos
-- Organização visual profissional
+A página usa a raiz da branch `main`. Após editar os arquivos em `src/`, rode `npm run pages` e inclua os arquivos gerados no mesmo commit. O script compila a aplicação e sincroniza `index.html`, `static/`, `assets/` e `sv.svg` na raiz. Edite os originais em `src/` para preservar suas alterações.
 
----
-
-## 🛠 Tecnologias Utilizadas
-
-- **HTML5** – Estrutura semântica
-
-- **CSS3** – Estilização moderna, responsividade e animações
-
-- **JavaScript (Vanilla JS)** – Interatividade e funcionalidades
-
-- **Bootstrap 5** – Layout responsivo e componentes
-
-- **Bootstrap Icons** – Ícones modernos
-
-- **AOS.js** – Animações durante o scroll
-
----
-
-## 📬 Contato
-
-- 📧 E-mail: stanleyva71@gmail.com
-- 🌍 Localização: São Paulo, Brasil
-- 💼 LinkedIn: www.linkedin.com/in/stanleyvale
-- 🖥 GitHub: https://github.com/stanleyva71
-
----
-
-Feito com ❤️ por **Stanley Vale**
+A prévia de compartilhamento usa [docs/portfolio.jpg](docs/portfolio.jpg). A fonte DM Sans é servida localmente sob a [SIL Open Font License](docs/DM-Sans-OFL.txt).

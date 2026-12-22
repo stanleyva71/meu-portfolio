@@ -1,0 +1,242 @@
+.section-head,
+.filters,
+.card h3 button,
+.cover,
+.tags {
+  display: flex;
+  align-items: center;
+}
+.section-head {
+  justify-content: space-between;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.filters {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.filters button {
+  font-size: 14px;
+  font-weight: 620;
+  padding: 11px 17px;
+  border-radius: 24px;
+  color: var(--body);
+}
+.filters button:hover {
+  background: var(--line);
+}
+.filters button[aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--ink);
+}
+.card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s;
+}
+.card:hover {
+  transform: translateY(-4px);
+}
+.card:focus-within {
+  outline: 3px solid var(--accent-ink);
+  outline-offset: 4px;
+}
+.card-body,
+.detail-body {
+  padding: 24px;
+}
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.card h3 button {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  letter-spacing: inherit;
+  gap: 10px;
+}
+.card h3 button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.card:hover h3 button svg {
+  color: var(--accent-ink);
+}
+.card p {
+  font-size: 15px;
+  margin: 10px 0 22px;
+  flex: 1;
+}
+.tags {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tags li {
+  background: var(--soft);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 580;
+  padding: 5px 9px;
+  color: var(--body);
+}
+.text-link {
+  width: fit-content;
+  margin: 36px auto 0;
+}
+.cover {
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1.78;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.cover img {
+  width: 87%;
+  border-radius: 5px;
+  box-shadow: 0 8px 24px #0002;
+}
+.estoque {
+  background: #d6e1f8;
+}
+.motherboard {
+  background: #e1d7f3;
+}
+.password {
+  background: #d4eadd;
+}
+.card .password img {
+  width: 57%;
+  align-self: start;
+  margin-top: 6%;
+}
+.pavplas {
+  background: linear-gradient(115deg, #112f57, #225893);
+  color: white;
+  letter-spacing: -0.07em;
+  font-size: 36px;
+}
+.pavplas svg {
+  width: 12cqw;
+  height: 12cqw;
+  color: #ff884f;
+  margin-right: 3cqw;
+}
+.pavplas b {
+  font-size: 11cqw;
+}
+.ofertas {
+  background: #ffdfd3;
+}
+.ofertas svg {
+  width: 17cqw;
+  height: 17cqw;
+  padding: 4cqw;
+  border-radius: 24%;
+  background: #fff8f3;
+  color: #222;
+  box-shadow: 0 5px 18px #9c523525;
+}
+.ofertas svg:last-child {
+  background: #21764e;
+  color: white;
+}
+.ofertas i {
+  width: 11cqw;
+  border-bottom: 2px dashed #b26145;
+}
+.jarvis {
+  background: radial-gradient(circle at 50% 44%, #12466c, #08111e 67%);
+  flex-direction: column;
+  color: #93ebff;
+}
+.core,
+.core i {
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  aspect-ratio: 1;
+  border: 1px solid;
+  box-shadow:
+    0 0 12px #30ceff8f,
+    inset 0 0 9px #30ceff8f;
+}
+.core {
+  width: 29cqw;
+  position: relative;
+  outline: 1px dashed #66e3ff;
+  outline-offset: 1.3cqw;
+}
+.core i {
+  width: 60%;
+  background: radial-gradient(#fff 3%, #5fcdf9 18%, transparent 66%);
+  outline: 2px dotted #9decff;
+  outline-offset: 2cqw;
+}
+.core::before {
+  content: '';
+  position: absolute;
+  inset: -4cqw;
+  border: 1cqw solid;
+  border-inline-color: transparent;
+  border-radius: 50%;
+  transform: rotate(35deg);
+}
+.jarvis b {
+  font-size: 3.6cqw;
+  letter-spacing: 0.4em;
+  margin: 7cqw 0 0 0.4em;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  color: var(--ink);
+  padding: 0;
+  border: none;
+  border-radius: 18px;
+  width: min(620px, 92vw);
+  max-height: 90dvh;
+  background: var(--surface);
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #0f100fad;
+  backdrop-filter: blur(5px);
+}
+.dismiss {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  top: 12px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 2px 10px #12121226;
+}
+.detail .cover img {
+  border-radius: 0;
+  width: 100%;
+}
+.detail .cover.password img {
+  width: auto;
+  height: 100%;
+}
+.detail h2 {
+  font-size: 35px;
+  margin: 6px 0 15px;
+}
+.detail p + p {
+  margin-top: 12px;
+}
+.detail .tags,
+.detail .actions {
+  margin-top: 22px;
+}
