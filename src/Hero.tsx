@@ -1,8 +1,10 @@
-import { ArrowDown, ArrowUpRight, Mail, MapPin } from 'lucide-react'
+import { ArrowDown, Mail, MapPin } from 'lucide-react'
 import { FaGithub, FaLinkedin, FaJava } from 'react-icons/fa6'
+import { PiHandWaving } from 'react-icons/pi'
 import { SiReact, SiTypescript, SiNodedotjs, SiPostgresql, SiPython, SiGit } from 'react-icons/si'
 import { github, linkedin, email } from './profile'
 import portrait from './images/stanley.webp'
+import { useText } from './i18n'
 
 const technologies = [
   [SiReact, 'React'],
@@ -15,9 +17,9 @@ const technologies = [
 ] as const
 
 function Portrait() {
+  const t = useText()
   return (
     <div className="portrait">
-      <div className="sun" />
       <div className="halftone" />
       <svg
         className="sketch"
@@ -27,103 +29,91 @@ function Portrait() {
         strokeLinecap="round"
         aria-hidden="true"
       >
-        <g strokeWidth="1.8">
-          <path d="M95 301C57 181 183 57 295 59S510 156 483 318C464 430 349 487 233 456" />
-          <path d="M415 104Q481 142 489 237" />
-        </g>
-        <g strokeWidth="5" transform="rotate(-13 88 119)">
+        <g strokeWidth="4.5">
           <path d="m72 111-16 11 16 10m31-21 16 11-16 10m-8-31-14 40" />
         </g>
         <path
-          fill="currentColor"
+          fill="#302422"
           stroke="none"
-          d="M447 25Q450 68 488 70Q449 76 447 116Q441 77 404 71Q443 68 447 25M493 87Q495 104 512 106Q495 109 493 125Q491 109 475 106Q491 105 493 87"
+          d="M447 54Q450 88 480 90Q449 96 447 128Q441 97 412 91Q443 88 447 54M486 109Q488 123 502 125Q488 128 486 142Q484 128 470 125Q484 126 486 109"
         />
-        <g strokeWidth="4.5">
+        <g strokeWidth="4" transform="translate(35 6)">
           <path d="M37 275l30 11m-8-46 23 23m-51 48 31-2" />
         </g>
       </svg>
       <img
         src={portrait}
-        alt="Retrato ilustrado de Stanley Vale"
+        alt={t('Retrato ilustrado de Stanley Vale', 'Illustrated portrait of Stanley Vale')}
         fetchPriority="high"
         width="970"
         height="1170"
       />
-      <svg
-        className="sketch ink"
-        viewBox="0 0 540 510"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        aria-hidden="true"
-      >
-        <path
-          d="M403 453c33 10 83-3 101-32 21-32-23-37-26-8-4 33 53 23 40-44m-12 22 12-27 19 23"
-          strokeWidth="3.5"
-        />
-      </svg>
     </div>
   )
 }
 
 export function Hero() {
+  const t = useText()
   return (
     <section id="home" aria-labelledby="name">
-      <div className="wrap intro">
-        <div className="intro-copy">
-          <p className="status">Disponível para estágio</p>
-          <h1 id="name">
-            Stanley Vale<span>.</span>
-          </h1>
-          <p className="role">
-            Desenvolvedor{' '}
-            <span>
-              Full Stack
-              <svg viewBox="0 0 168 14" preserveAspectRatio="none" aria-hidden="true">
-                <path
-                  d="M2 12Q68 -4 165 6Q110 3 68 10"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="3.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-          </p>
-          <p className="lead">
-            Desenvolvo aplicações web e automações para resolver problemas que conheço de perto, do
-            controle de estoque às vendas online.
-          </p>
-          <div className="actions">
-            <a className="btn primary" href="#projetos">
-              Ver projetos <ArrowDown />
-            </a>
-            <a className="btn outline" href="#contato">
-              Entrar em contato <ArrowUpRight />
-            </a>
+      <div className="hero">
+        <div className="wrap intro">
+          <div className="intro-copy">
+            <p className="greeting">
+              {t('Olá, eu sou', 'Hi, I’m')} <PiHandWaving aria-hidden="true" />
+            </p>
+            <h1 id="name">Stanley Vale</h1>
+            <p className="role">
+              {t('Desenvolvedor ', '')}
+              <span>
+                Full Stack
+                <svg viewBox="0 0 168 14" preserveAspectRatio="none" aria-hidden="true">
+                  <path
+                    d="M2 12Q68 -4 165 6Q110 3 68 10"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="3.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              {t('', ' Developer')}
+            </p>
+            <p className="lead">
+              {t(
+                'Estudo Gestão da TI na Fatec Barueri e busco estágio em desenvolvimento. Crio aplicações web com React e TypeScript e automações com Python.',
+                'I study IT Management at Fatec Barueri and I’m looking for a software internship. I build web apps with React and TypeScript and automate tasks with Python.',
+              )}
+            </p>
+            <div className="actions">
+              <a className="btn primary" href="#projetos">
+                {t('Ver projetos', 'View projects')}
+                <ArrowDown />
+              </a>
+              <a className="btn outline" href={linkedin} target="_blank" rel="noreferrer">
+                <FaLinkedin />
+                LinkedIn
+              </a>
+            </div>
+            <div className="socials">
+              <a href={github} aria-label="GitHub" target="_blank" rel="noreferrer">
+                <FaGithub />
+              </a>
+              <a href={'mailto:' + email} aria-label={t('Enviar e-mail', 'Send an email')}>
+                <Mail />
+              </a>
+              <span>
+                <MapPin />
+                Barueri, SP
+              </span>
+            </div>
           </div>
-          <div className="socials">
-            <a href={github} aria-label="GitHub" target="_blank" rel="noreferrer">
-              <FaGithub />
-            </a>
-            <a href={linkedin} aria-label="LinkedIn" target="_blank" rel="noreferrer">
-              <FaLinkedin />
-            </a>
-            <a href={'mailto:' + email} aria-label="Enviar e-mail">
-              <Mail />
-            </a>
-            <span>
-              <MapPin />
-              Barueri, SP
-            </span>
-          </div>
+          <Portrait />
         </div>
-        <Portrait />
       </div>
       <div className="tech-strip">
-        <ul className="wrap" aria-label="Tecnologias que utilizo">
+        <ul className="wrap" aria-label={t('Tecnologias que utilizo', 'Technologies I use')}>
           {technologies.map(([Icon, label]) => (
             <li key={label}>
               <Icon aria-hidden="true" />

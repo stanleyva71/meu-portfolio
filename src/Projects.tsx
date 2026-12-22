@@ -1,13 +1,29 @@
-import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowUpRight, X, Clock3, CircleCheck, Send, Layers } from 'lucide-react'
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import {
+  ArrowUpRight,
+  X,
+  Clock3,
+  CircleCheck,
+  Send,
+  Layers,
+  ArrowLeft,
+  ArrowRight,
+  Link2,
+  Check,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react'
 import { FaGithub } from 'react-icons/fa6'
 import { projects, filters, github, type Filter, type Project } from './profile'
+import { LanguageContext, useText } from './i18n'
+import { englishProjects } from './translations'
+import SpotlightCard from './bits/SpotlightCard'
 import './projects.css'
 
 function Cover({ project }: { project: Project }) {
   return (
-    <div className={'cover ' + project.id} aria-hidden="true">
-      {project.image && <img src={project.image} alt="" loading="lazy" />}
+    <div className={'cover ' + project.id} aria-hidden={!project.image}>
+      {project.image && <img src={project.image} alt={project.name} loading="lazy" />}
       {project.id === 'jarvis' && (
         <>
           <div className="core">
@@ -35,53 +51,204 @@ function Cover({ project }: { project: Project }) {
   )
 }
 
-function Details({ project, close }: { project: Project; close: () => void }) {
+function Tags({ project, limit }: { project: Project; limit?: number }) {
+  const t = useText()
+  return (
+    <ul className="tags">
+      {project.stack.slice(0, limit).map((tag) => (
+        <li key={tag}>{tag === 'POO' ? t('POO', 'OOP') : tag}</li>
+      ))}
+    </ul>
+  )
+}
+
+function localize(project: Project, en: boolean): Project {
+  return en ? { ...project, ...englishProjects[project.id] } : project
+}
+
+function idFromLocation() {
+  const id = location.hash.split('#projetos/')[1]
+  return projects.find((item) => item.id === id)?.id
+}
+
+type DetailProps = {
+  project: Project
+  position: number
+  count: number
+  move: (offset: number) => void
+  close: () => void
+}
+
+function Flow({ id }: { id: string }) {
+  const t = useText()
+  const steps: Record<string, string[]> = {
+    estoque: [
+      t('Movimentação', 'Stock change'),
+      t('Saldo atualizado', 'New balance'),
+      t('Alerta de estoque', 'Stock alert'),
+    ],
+    jarvis: [
+      t('Comando de voz', 'Voice command'),
+      t('Interpretação', 'Interpretation'),
+      t('Ação no PC', 'Desktop action'),
+    ],
+    pavplas: [t('Catálogo', 'Catalog'), t('Carrinho', 'Cart'), t('Orçamento', 'Quote request')],
+    motherboard: [t('Busca', 'Search'), t('Carrinho', 'Cart'), t('Checkout simulado', 'Mock checkout')],
+    password: [t('Digitação', 'Typing'), t('Validação', 'Validation'), t('Nova regra', 'New rule')],
+    ofertas: [t('Agendamento', 'Schedule'), t('Verificação de estoque', 'Stock check'), 'WhatsApp'],
+  }
+  return (
+    <div className="flow">
+      <h3>{t('Fluxo principal', 'Main flow')}</h3>
+      <ol>
+        {steps[id].map((step, i) => (
+          <li key={step}>
+            <span>{i + 1}</span>
+            {step}
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+function Details({ project, position, count, move, close }: DetailProps) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const [zoom, setZoom] = useState(false)
+  const [copy, setCopy] = useState<'idle' | 'done' | 'fallback'>('idle')
+  const t = useText()
   useLayoutEffect(() => {
     const element = dialog.current!
     element.showModal()
     return () => element.close()
   }, [])
+  useLayoutEffect(() => {
+    setZoom(false)
+    setCopy('idle')
+    dialog.current!.scrollTop = 0
+  }, [project.id])
+  async function share() {
+    const url = location.href
+    try {
+      await navigator.clipboard.writeText(url)
+      if (location.href === url) setCopy('done')
+    } catch {
+      if (location.href === url) setCopy('fallback')
+    }
+  }
   return (
     <dialog
       ref={dialog}
       aria-labelledby="project-title"
-      onCancel={close}
+      onCancel={(e) => {
+        e.preventDefault()
+        if (zoom) setZoom(false)
+        else close()
+      }}
+      onKeyDown={(e) => {
+        if (e.target instanceof HTMLInputElement || zoom) return
+        if (e.key === 'ArrowLeft') move(-1)
+        if (e.key === 'ArrowRight') move(1)
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) close()
       }}
     >
       <div className="detail">
-        <button className="icon-button dismiss" onClick={close} aria-label="Fechar projeto">
-          <X />
-        </button>
-        <Cover project={project} />
-        <div className="detail-body">
-          <p className="kicker">{project.kind}</p>
-          <h2 id="project-title">{project.name}</h2>
-          <p>{project.context}</p>
-          <p>{project.solution}</p>
-          <Tags project={project} />
-          <div className="actions">
-            {project.demo && (
-              <a className="btn solid" href={project.demo} target="_blank" rel="noreferrer">
-                Abrir aplicação <ArrowUpRight />
-              </a>
-            )}
-            {project.repo ? (
-              <a
-                className="btn outline"
-                href={github + '/' + project.repo}
-                target="_blank"
-                rel="noreferrer"
+        <div className="dialog-bar">
+          {count > 1 && (
+            <>
+              <button
+                className="icon-button"
+                onClick={() => move(-1)}
+                aria-label={t('Projeto anterior', 'Previous project')}
               >
-                <FaGithub /> Ver código
-              </a>
-            ) : (
-              <a className="btn solid" href="#contato" onClick={close}>
-                Conversar sobre o projeto <ArrowUpRight />
-              </a>
+                <ArrowLeft />
+              </button>
+              <span>
+                {String(position + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+              </span>
+              <button
+                className="icon-button"
+                onClick={() => move(1)}
+                aria-label={t('Próximo projeto', 'Next project')}
+              >
+                <ArrowRight />
+              </button>
+            </>
+          )}
+          <button className="share" onClick={share}>
+            {copy === 'done' ? <Check /> : <Link2 />}
+            <span aria-live="polite">
+              {copy === 'done' ? t('Copiado', 'Copied') : t('Copiar link', 'Copy link')}
+            </span>
+          </button>
+          <button
+            className="icon-button dismiss"
+            onClick={close}
+            aria-label={t('Fechar projeto', 'Close project')}
+          >
+            <X />
+          </button>
+        </div>
+        {copy === 'fallback' && (
+          <input
+            aria-label={t('Link do projeto', 'Project link')}
+            readOnly
+            value={location.href}
+            onFocus={(e) => e.currentTarget.select()}
+          />
+        )}
+        <div className={zoom ? 'case expanded' : 'case'}>
+          <div className="visual">
+            <div className="picture">
+              <Cover project={project} />
+            </div>
+            {project.image && (
+              <button
+                aria-label={zoom ? t('Reduzir imagem', 'Zoom out') : t('Ampliar imagem', 'Zoom in')}
+                className="zoom"
+                onClick={() => setZoom(!zoom)}
+              >
+                {zoom ? <ZoomOut /> : <ZoomIn />}
+              </button>
             )}
+          </div>
+          <Flow id={project.id} />
+          <div className="detail-body">
+            <span className="kicker">{project.kind}</span>
+            <h2 id="project-title" aria-live="polite">
+              {project.name}
+            </h2>
+            <Tags project={project} />
+            <h3>{t('O desafio', 'The challenge')}</h3>
+            <p>{project.context}</p>
+            <h3>{t('Como funciona', 'How it works')}</h3>
+            <p>{project.solution}</p>
+            <div className="actions">
+              {project.demo && (
+                <a className="btn solid" href={project.demo} target="_blank" rel="noreferrer">
+                  {t('Abrir aplicação', 'Live app')}
+                  <ArrowUpRight />
+                </a>
+              )}
+              {project.repo ? (
+                <a
+                  className="btn outline"
+                  href={github + '/' + project.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <FaGithub />
+                  {t('Ver código', 'Source code')}
+                </a>
+              ) : (
+                <a className="btn solid" href="#contato" onClick={close}>
+                  {t('Conversar sobre o projeto', 'Ask me about this project')}
+                  <ArrowUpRight />
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -89,54 +256,95 @@ function Details({ project, close }: { project: Project; close: () => void }) {
   )
 }
 
-function Tags({ project, limit }: { project: Project; limit?: number }) {
-  return (
-    <ul className="tags">
-      {project.stack.slice(0, limit).map((tag) => (
-        <li key={tag}>{tag}</li>
-      ))}
-    </ul>
-  )
-}
-
 export function Projects() {
+  const t = useText()
+  const en = useContext(LanguageContext) === 'en'
   const [filter, setFilter] = useState<Filter>('Todos')
-  const [selected, setSelected] = useState<Project>()
+  const [selected, setSelected] = useState(idFromLocation)
   const visible = projects.filter((project) => filter === 'Todos' || project.category === filter)
+  const index = visible.findIndex((item) => item.id === selected)
+  const titles = ['All', 'Web', 'AI & automation', 'Java']
+
+  useEffect(() => {
+    function followHash() {
+      const id = idFromLocation()
+      if (id) setFilter('Todos')
+      setSelected(id)
+    }
+    window.addEventListener('hashchange', followHash)
+    return () => window.removeEventListener('hashchange', followHash)
+  }, [])
+  function select(id: string) {
+    history.replaceState(null, '', '#projetos/' + id)
+    setSelected(id)
+  }
+  function close() {
+    history.replaceState(null, '', '#projetos')
+    setSelected(undefined)
+    const section = document.getElementById('projetos')!
+    const bounds = section.getBoundingClientRect()
+    if (bounds.top > window.innerHeight || bounds.bottom < 0) section.scrollIntoView()
+  }
   return (
-    <section className="wrap block" id="projetos" aria-labelledby="projects-title">
-      <div className="section-head">
-        <h2 id="projects-title">
-          Projetos<span>.</span>
-        </h2>
-        <div className="filters" role="group" aria-label="Filtrar projetos">
-          {filters.map((option) => (
-            <button key={option} aria-pressed={option === filter} onClick={() => setFilter(option)}>
-              {option}
-            </button>
-          ))}
+    <section id="projetos" aria-labelledby="projects-title">
+      <div className="wrap block">
+        <div className="section-head">
+          <h2 id="projects-title">
+            {t('Projetos', 'Projects')}
+            <span>.</span>
+          </h2>
+          <div className="filters" role="group" aria-label={t('Filtrar projetos', 'Filter projects')}>
+            {filters.map((option, i) => (
+              <button key={option} aria-pressed={option === filter} onClick={() => setFilter(option)}>
+                {t(option, titles[i])}
+              </button>
+            ))}
+          </div>
         </div>
+        <div className="grid" aria-live="polite">
+          {visible.map((item) => {
+            const project = localize(item, en)
+            return (
+              <article key={project.id} className="card">
+                <SpotlightCard
+                  className="tile"
+                  intensity={0.12}
+                  spotlightColor="#FCB570"
+                  borderGlow={0.92}
+                  proximity={0}
+                  flare={false}
+                >
+                  <Cover project={project} />
+                  <div className="card-body">
+                    <small>{project.kind}</small>
+                    <h3>
+                      <button aria-haspopup="dialog" onClick={() => select(project.id)}>
+                        {project.name}
+                        <ArrowUpRight aria-hidden="true" />
+                      </button>
+                    </h3>
+                    <p>{project.summary}</p>
+                    <Tags project={project} limit={3} />
+                  </div>
+                </SpotlightCard>
+              </article>
+            )
+          })}
+        </div>
+        {index !== -1 && (
+          <Details
+            project={localize(visible[index], en)}
+            position={index}
+            count={visible.length}
+            move={(offset) => select(visible[(index + offset + visible.length) % visible.length].id)}
+            close={close}
+          />
+        )}
+        <a className="text-link" href={github + '?tab=repositories'} target="_blank" rel="noreferrer">
+          {t('Mais projetos no GitHub', 'More projects on GitHub')}
+          <ArrowUpRight />
+        </a>
       </div>
-      <div className="grid" aria-live="polite">
-        {visible.map((project) => (
-          <article key={project.id} className="card">
-            <Cover project={project} />
-            <div className="card-body">
-              <h3>
-                <button aria-haspopup="dialog" onClick={() => setSelected(project)}>
-                  {project.name} <ArrowUpRight aria-hidden="true" />
-                </button>
-              </h3>
-              <p>{project.summary}</p>
-              <Tags project={project} limit={3} />
-            </div>
-          </article>
-        ))}
-      </div>
-      {selected && <Details project={selected} close={() => setSelected(undefined)} />}
-      <a className="text-link" href={github + '?tab=repositories'} target="_blank" rel="noreferrer">
-        Mais projetos no GitHub <ArrowUpRight />
-      </a>
     </section>
   )
 }

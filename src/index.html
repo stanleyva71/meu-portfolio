@@ -25,7 +25,9 @@
     <link rel="icon" type="image/svg+xml" href="/sv.svg" />
     <script>
       try {
-        if (localStorage.getItem('sv-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+        if (localStorage.getItem('sv-theme') === 'light')
+          document.documentElement.dataset.theme = 'light'
+        if (localStorage.getItem('sv-language') === 'en') document.documentElement.lang = 'en'
       } catch {}
     </script>
   </head>

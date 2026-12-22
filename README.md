@@ -6,6 +6,15 @@
 
 Sou estudante de Gestão da Tecnologia da Informação na Fatec Barueri e técnico em Informática pela FIEB. Reuni aqui seis projetos de desenvolvimento web, Java, IA e automação. Cada projeto apresenta o problema, as escolhas técnicas e, quando disponível, o código ou a aplicação.
 
+[Prévia no celular](docs/celular.jpg) · [Detalhes de um projeto](docs/projeto.jpg)
+
+## Navegação
+
+- Use **PT / EN** para alternar o idioma. O site salva o tema e o idioma no navegador. O currículo continua em português.
+- Em **Projetos**, filtre os cartões por área e abra um projeto para conhecer o desafio, a solução, o fluxo e as tecnologias. As setas do teclado alternam os projetos. Escape fecha o zoom ou a janela.
+- Use **Copiar link** para compartilhar um projeto específico. O endereço termina em `#projetos/` seguido do identificador do projeto.
+- A capa preserva a marca Stanley.dev, o retrato ilustrado e a diagonal em tons de cobre e dourado. A apresentação dos projetos tem como referência o [portfólio de Matheus Abib](https://matheus-abib-portfolio.netlify.app/).
+
 ## Como executar
 
 Use Node.js 22.12+ ou 24 LTS e npm. Na raiz do repositório, execute
@@ -23,7 +32,10 @@ O endereço local aparece no terminal. Para verificar a tipagem e compilar a ver
 | --- | --- |
 | [src/profile.ts](src/profile.ts) | Projetos, tecnologias, categorias e links |
 | [src/Hero.tsx](src/Hero.tsx) | Apresentação, retrato e tecnologias |
-| [src/main.tsx](src/main.tsx) | Navegação, formação, experiência e habilidades |
+| [src/main.tsx](src/main.tsx) | Navegação, tema e idioma |
+| [src/Background.tsx](src/Background.tsx) | Formação, experiência, cursos e habilidades |
+| [src/Projects.tsx](src/Projects.tsx) | Galeria, filtros e detalhes |
+| [src/translations.ts](src/translations.ts) | Descrições dos projetos em inglês |
 | [src/Contact.tsx](src/Contact.tsx) | Formulário e integração com EmailJS |
 | [src/public/assets/CV-STANLEY.pdf](src/public/assets/CV-STANLEY.pdf) | Currículo |
 | [src/style.css](src/style.css) e [src/projects.css](src/projects.css) | Temas, responsividade e estilos dos projetos |
@@ -37,10 +49,15 @@ npx playwright install chromium
 npm test
 ```
 
-Os testes usam visualizações de computador e celular. Verificam a navegação, o currículo, a persistência do tema, os filtros, o foco do teclado e a recuperação após erro. As respostas do EmailJS são simuladas.
+Os testes usam visualizações de computador e celular. Verificam a navegação, o currículo, o tema, o idioma, os filtros, o foco do teclado, o zoom, o compartilhamento, a preferência por movimento reduzido e a recuperação após erro. As respostas do EmailJS são simuladas.
 
 ## GitHub Pages
 
-A página usa a raiz da branch `main`. Após editar os arquivos em `src/`, rode `npm run pages` e inclua os arquivos gerados no mesmo commit. O script compila a aplicação e sincroniza `index.html`, `static/`, `assets/` e `sv.svg` na raiz. Edite os originais em `src/` para preservar suas alterações.
+A página usa a raiz da branch `main`. Após editar os arquivos em `src/`, rode `npm run pages` e inclua os arquivos gerados no mesmo commit. O script compila a aplicação e sincroniza `index.html`, `static/`, `assets/`, `licenses/` e `sv.svg` na raiz. Edite os originais em `src/` para preservar suas alterações.
 
-A prévia de compartilhamento usa [docs/portfolio.jpg](docs/portfolio.jpg). A fonte DM Sans é servida localmente sob a [SIL Open Font License](docs/DM-Sans-OFL.txt).
+A prévia de compartilhamento usa [docs/portfolio.jpg](docs/portfolio.jpg).
+
+## Créditos
+
+- A galeria usa [SpotlightCard do React Bits](https://reactbits.dev/components/spotlight-card), de David Haz, com ajustes de estilo e suporte à preferência por movimento reduzido. [Licença do componente](src/public/licenses/React-Bits.md).
+- As fontes [Space Grotesk](src/public/licenses/Space-Grotesk.txt) e [DM Sans](src/public/licenses/DM-Sans.txt) são carregadas localmente via Fontsource.
