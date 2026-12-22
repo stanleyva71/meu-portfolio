@@ -7,6 +7,7 @@ import './style.css'
 import { resume } from './profile'
 import { Hero } from './Hero'
 import { Projects } from './Projects'
+import { Certificates } from './Certificates'
 import { Contact } from './Contact'
 import { Background } from './Background'
 import { LanguageContext, savePreference, useText, type Language } from './i18n'
@@ -16,6 +17,7 @@ const navigation = [
   ['projetos', 'Projetos', 'Projects'],
   ['sobre-mim', 'Sobre mim', 'About'],
   ['habilidades', 'Habilidades', 'Skills'],
+  ['certificados', 'Certificados', 'Certificates'],
   ['contato', 'Contato', 'Contact'],
 ]
 
@@ -154,6 +156,7 @@ function App() {
         <Hero />
         <Projects />
         <Background />
+        <Certificates />
         <Contact />
       </main>
       <footer className="wrap">

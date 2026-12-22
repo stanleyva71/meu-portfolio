@@ -6,15 +6,23 @@
 
 Sou estudante de Gestão da Tecnologia da Informação na Fatec Barueri e técnico em Informática pela FIEB. Reuni aqui seis projetos de desenvolvimento web, Java, IA e automação. Cada projeto apresenta o problema, as escolhas técnicas e, quando disponível, o código ou a aplicação.
 
-[Prévia no celular](docs/celular.jpg) · [Galeria interativa](docs/projetos.jpg) · [Detalhes de um projeto](docs/projeto.jpg)
+[Prévia no celular](docs/celular.jpg) · [Grade de projetos](docs/projetos.jpg) · [Certificados](docs/certificados.jpg) · [Detalhes de um projeto](docs/projeto.jpg)
 
 ## Experimente os projetos
+
+A galeria abre em grade. Selecione **Mostrar simulações**, o primeiro dos dois botões ao lado do GitHub, para testar os projetos. A última visualização escolhida fica salva no navegador.
 
 As três simulações usam dados fictícios no navegador. Você pode reiniciá-las pelo ícone de seta circular. Nenhum pedido ou mensagem é enviado durante as simulações.
 
 - **Controle de Estoque** — aumente a quantidade de mouses de duas para três unidades e veja o alerta de reposição desaparecer. Use **Abrir app** para acessar o sistema completo.
 - **PavPlas** — escolha as quantidades, revise o orçamento e volte para editar os itens.
 - **Ofertas no WhatsApp** — clique em **Simular envio**, desative **Produto disponível** e repita o teste para ver como a automação bloqueia uma oferta sem estoque.
+
+## Certificados
+
+A seção mostra os cursos já listados em **Sobre mim**. As imagens são modelos em PNG identificados como exemplos. Clique em um cartão para ampliar a imagem, use as setas para navegar e pressione Escape para fechar.
+
+Para incluir o documento real, substitua o PNG correspondente em [src/images](src/images) e altere `example` para `false` somente naquele curso em [src/Certificates.tsx](src/Certificates.tsx). Confira os dados pessoais visíveis antes de publicar.
 
 ## Navegação
 
@@ -41,6 +49,7 @@ O endereço local aparece no terminal. Para verificar a tipagem e compilar a ver
 | [src/profile.ts](src/profile.ts) | Projetos, tecnologias, categorias e links |
 | [src/Hero.tsx](src/Hero.tsx) | Apresentação, retrato e tecnologias |
 | [src/main.tsx](src/main.tsx) | Navegação, tema e idioma |
+| [src/Certificates.tsx](src/Certificates.tsx) | Cursos, imagens de exemplo e visualização ampliada |
 | [src/Background.tsx](src/Background.tsx) | Formação, experiência, cursos e habilidades |
 | [src/ProjectDemo.tsx](src/ProjectDemo.tsx) e [src/demos.css](src/demos.css) | Simulações locais e estilos da galeria |
 | [src/Projects.tsx](src/Projects.tsx) | Galeria, filtros e detalhes |
@@ -58,7 +67,7 @@ npx playwright install chromium
 npm test
 ```
 
-Os testes usam visualizações de computador e celular. Verificam a navegação, o currículo, o tema, o idioma, as simulações, o histórico do navegador, os filtros, o foco do teclado, o zoom, o compartilhamento, a preferência por movimento reduzido e a recuperação após erro. As respostas do EmailJS são simuladas.
+Os testes usam visualizações de computador e celular. Verificam a navegação, o currículo, o tema, o idioma, os certificados, os modos da galeria, as simulações, o histórico do navegador, os filtros, o foco do teclado, o zoom, o compartilhamento, a preferência por movimento reduzido e a recuperação após erro. As respostas do EmailJS são simuladas.
 
 ## GitHub Pages
 

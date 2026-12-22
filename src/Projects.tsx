@@ -3,6 +3,10 @@ import {
   ArrowUpRight,
   X,
   Clock3,
+  PanelsTopLeft,
+  Grid3X3,
+  ShoppingCart,
+  Mail,
   CircleCheck,
   Send,
   Layers,
@@ -15,13 +19,14 @@ import {
 } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa6'
 import { projects, filters, github, type Filter, type Project } from './profile'
-import { LanguageContext, useText } from './i18n'
+import { LanguageContext, useText, savePreference } from './i18n'
 import { englishProjects } from './translations'
 import SpotlightCard from './bits/SpotlightCard'
 import './projects.css'
 import { ProjectDemo } from './ProjectDemo'
 
 function Cover({ project }: { project: Project }) {
+  const t = useText()
   return (
     <div className={'cover ' + project.id} aria-hidden={!project.image}>
       {project.image && <img src={project.image} alt={project.name} loading="lazy" />}
@@ -35,17 +40,49 @@ function Cover({ project }: { project: Project }) {
       )}
       {project.id === 'pavplas' && (
         <>
-          <Layers />
-          <b>PavPlas</b>
+          <div className="catalog-nav">
+            <Layers />
+            <b>PavPlas</b>
+            <span>{t('Catálogo', 'Catalog')}</span>
+            <ShoppingCart />
+          </div>
+          <div className="catalog-hero">
+            <b>
+              {t('Soluções em plástico', 'Plastic solutions')}
+              <br />
+              {t('para a indústria.', 'for industry.')}
+            </b>
+            <span>
+              {t('Ver produtos', 'See products')} <ArrowRight />
+            </span>
+            <div className="sheets">
+              <i />
+              <i />
+              <i />
+              <i />
+            </div>
+          </div>
         </>
       )}
       {project.id === 'ofertas' && (
         <>
-          <Clock3 />
+          <div className="workflow-title">
+            <span>n8n</span> / {t('Ofertas no WhatsApp', 'WhatsApp Offers')}
+          </div>
+          <div className="workflow-node">
+            <Clock3 />
+            {t('Horário', 'Schedule')}
+          </div>
           <i />
-          <CircleCheck />
+          <div className="workflow-node">
+            <CircleCheck />
+            {t('Estoque', 'Stock')}
+          </div>
           <i />
-          <Send />
+          <div className="workflow-node">
+            <Send />
+            WhatsApp
+          </div>
         </>
       )}
     </div>
@@ -59,6 +96,9 @@ function Tags({ project, limit }: { project: Project; limit?: number }) {
       {project.stack.slice(0, limit).map((tag) => (
         <li key={tag}>{tag === 'POO' ? t('POO', 'OOP') : tag}</li>
       ))}
+      {limit && project.stack.length > limit && (
+        <li title={project.stack.slice(limit).join(', ')}>+{project.stack.length - limit}</li>
+      )}
     </ul>
   )
 }
@@ -257,9 +297,56 @@ function Details({ project, position, count, move, close }: DetailProps) {
   )
 }
 
+function ProjectLinks({ project, compact }: { project: Project; compact: boolean }) {
+  const t = useText()
+  const source = t('Código de ', 'Source for ') + project.name
+  const contact = t('Conversar sobre o projeto', 'Ask about the project')
+  const app = t('Abrir app', 'Live app')
+  return (
+    <div className="card-links">
+      {project.repo ? (
+        <a
+          href={github + '/' + project.repo}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={source}
+          title={source}
+        >
+          <FaGithub />
+          {!compact && t('Código', 'Source')}
+        </a>
+      ) : (
+        <a href="#contato" aria-label={contact} title={contact}>
+          <Mail />
+          {!compact && contact}
+        </a>
+      )}
+      {project.demo && (
+        <a href={project.demo} target="_blank" rel="noreferrer" aria-label={app} title={app}>
+          {!compact && app}
+          <ArrowUpRight />
+        </a>
+      )}
+    </div>
+  )
+}
+
+function initialLayout() {
+  try {
+    return localStorage.getItem('sv-layout') === 'demos'
+  } catch {
+    return false
+  }
+}
+
 export function Projects() {
   const t = useText()
   const en = useContext(LanguageContext) === 'en'
+  const [demos, setDemos] = useState(initialLayout)
+  function changeLayout(showDemos: boolean) {
+    setDemos(showDemos)
+    savePreference('sv-layout', showDemos ? 'demos' : 'grid')
+  }
   const [filter, setFilter] = useState<Filter>('Todos')
   const [selected, setSelected] = useState(idFromLocation)
   const visible = projects.filter((project) => filter === 'Todos' || project.category === filter)
@@ -295,11 +382,13 @@ export function Projects() {
   return (
     <section id="projetos" aria-labelledby="projects-title">
       <div className="wrap block">
-        <div className="section-head">
+        <div className="section-title">
           <h2 id="projects-title">
             {t('Projetos', 'Projects')}
             <span>.</span>
           </h2>
+        </div>
+        <div className="section-head">
           <div className="filters" role="group" aria-label={t('Filtrar projetos', 'Filter projects')}>
             {filters.map((option, i) => (
               <button key={option} aria-pressed={option === filter} onClick={() => setFilter(option)}>
@@ -307,18 +396,41 @@ export function Projects() {
               </button>
             ))}
           </div>
+          <span className="filter-count" aria-live="polite">
+            {visible.length} {visible.length === 1 ? t('projeto', 'project') : t('projetos', 'projects')}
+          </span>
+          <div className="view-tools">
+            <button
+              aria-pressed={demos}
+              onClick={() => changeLayout(true)}
+              title={t('Mostrar simulações', 'Show simulations')}
+              aria-label={t('Mostrar simulações', 'Show simulations')}
+            >
+              <PanelsTopLeft />
+            </button>
+            <button
+              aria-pressed={!demos}
+              onClick={() => changeLayout(false)}
+              title={t('Mostrar grade', 'Show grid')}
+              aria-label={t('Mostrar grade', 'Show grid')}
+            >
+              <Grid3X3 />
+            </button>
+            <a href={github + '?tab=repositories'} target="_blank" rel="noreferrer">
+              <FaGithub />
+              {t('Ver mais no GitHub', 'More on GitHub')}
+              <ArrowUpRight />
+            </a>
+          </div>
         </div>
-        <span className="filter-count" aria-live="polite">
-          {t(
-            `${visible.length} de ${projects.length} projetos`,
-            `${visible.length} of ${projects.length} projects`,
-          )}
-        </span>
-        <div className="grid">
+        <div className={demos ? 'grid demos' : 'grid compact'}>
           {visible.map((item) => {
             const project = localize(item, en)
             return (
-              <article key={project.id} className={project.simulation ? 'card interactive' : 'card'}>
+              <article
+                key={project.id}
+                className={demos && project.simulation ? 'card interactive' : 'card'}
+              >
                 <SpotlightCard
                   className="tile"
                   intensity={0.12}
@@ -327,45 +439,41 @@ export function Projects() {
                   proximity={0}
                   flare={false}
                 >
-                  {project.simulation ? (
+                  {!demos && (
+                    <div className="card-strip">
+                      {project.kind}
+                      <i aria-hidden="true" />
+                    </div>
+                  )}
+                  {demos && project.simulation ? (
                     <ProjectDemo kind={project.simulation} name={project.name} />
                   ) : (
                     <Cover project={project} />
                   )}
                   <div className="card-body">
-                    <small>{project.kind}</small>
+                    {demos && <small>{project.kind}</small>}
                     <h3>
                       <button aria-haspopup="dialog" onClick={() => select(project.id)}>
-                        {project.name}
-                        <ArrowUpRight aria-hidden="true" />
+                        <span className="project-name">{project.name}</span>
+                        {demos ? (
+                          <ArrowUpRight aria-hidden="true" />
+                        ) : (
+                          <span className="explore-label" aria-hidden="true">
+                            {t('Explorar projeto', 'Explore project')}
+                            <ArrowRight />
+                          </span>
+                        )}
                       </button>
                     </h3>
-                    <p>{project.summary}</p>
-                    <Tags project={project} limit={3} />
-                    <div className="card-links">
-                      {project.repo ? (
-                        <a
-                          href={github + '/' + project.repo}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={t('Código de ', 'Source for ') + project.name}
-                        >
-                          <FaGithub />
-                          {t('Código', 'Source')}
-                        </a>
-                      ) : (
-                        <a href="#contato">
-                          {t('Conversar sobre o projeto', 'Ask about the project')}
-                          <ArrowUpRight />
-                        </a>
-                      )}
-                      {project.demo && (
-                        <a href={project.demo} target="_blank" rel="noreferrer">
-                          {t('Abrir app', 'Live app')}
-                          <ArrowUpRight />
-                        </a>
-                      )}
-                    </div>
+                    {demos && <p>{project.summary}</p>}
+                    <Tags project={project} limit={demos ? 3 : 4} />
+                    {demos ? (
+                      <ProjectLinks project={project} compact={false} />
+                    ) : (
+                      <div className="explore">
+                        <ProjectLinks project={project} compact />
+                      </div>
+                    )}
                   </div>
                 </SpotlightCard>
               </article>
@@ -381,10 +489,6 @@ export function Projects() {
             close={close}
           />
         )}
-        <a className="text-link" href={github + '?tab=repositories'} target="_blank" rel="noreferrer">
-          {t('Mais projetos no GitHub', 'More projects on GitHub')}
-          <ArrowUpRight />
-        </a>
       </div>
     </section>
   )

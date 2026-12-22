@@ -20,6 +20,7 @@ import {
   SiRedis,
   SiGithub,
 } from 'react-icons/si'
+import { courses } from './Certificates'
 import { resume } from './profile'
 import { useText } from './i18n'
 
@@ -182,18 +183,12 @@ export function Background() {
         <details className="panel training">
           <summary>{t('Cursos e idiomas', 'Courses and languages')}</summary>
           <ul>
-            <li>
-              <strong>Wizard by Pearson</strong>
-              {t('Inglês intermediário', 'Intermediate English')}
-            </li>
-            <li>
-              <strong>Sololearn</strong>
-              {t('Desenvolvimento Web', 'Web Development')}
-            </li>
-            <li>
-              <strong>Instituto PROA</strong>
-              {t('Formação Profissional', 'Professional Training')}
-            </li>
+            {courses.map((course) => (
+              <li key={course.school}>
+                <strong>{course.school}</strong>
+                {t(...course.title)}
+              </li>
+            ))}
           </ul>
         </details>
       </section>

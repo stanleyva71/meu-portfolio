@@ -38,7 +38,9 @@ test('filtros e retorno do foco ao fechar um projeto', async ({ page }) => {
   for (const card of await page.getByRole('article').all()) {
     const button = card.locator('h3 button')
     await button.click()
-    await expect(page.getByRole('dialog')).toHaveAccessibleName(await button.innerText())
+    await expect(page.getByRole('dialog')).toHaveAccessibleName(
+      await button.locator('span.project-name').innerText(),
+    )
     await page.keyboard.press('Escape')
     await expect(button).toBeFocused()
   }
@@ -125,6 +127,7 @@ test('contato copia o mesmo endereço que o link de e-mail', async ({ page, cont
 })
 
 test('estoque permite simular reposição, zerar o saldo e reiniciar', async ({ page }) => {
+  await page.getByRole('button', { name: 'Mostrar simulações' }).click()
   const panel = page.locator('.sample-estoque')
   const increase = panel.getByRole('button', { name: 'Aumentar Mouse' })
   const decrease = panel.getByRole('button', { name: 'Diminuir Mouse' })
@@ -140,6 +143,7 @@ test('estoque permite simular reposição, zerar o saldo e reiniciar', async ({ 
 })
 
 test('o carrinho mantém as quantidades na revisão e impede pedidos vazios', async ({ page }) => {
+  await page.getByRole('button', { name: 'Mostrar simulações' }).click()
   const panel = page.locator('.sample-pavplas')
   await panel.getByRole('button', { name: 'Diminuir Placa' }).click()
   await panel.getByText('Revisar orçamento').click()
@@ -155,6 +159,7 @@ test('o carrinho mantém as quantidades na revisão e impede pedidos vazios', as
 test('simulação de ofertas respeita disponibilidade, idioma e não faz envios reais', async ({
   page,
 }) => {
+  await page.getByRole('button', { name: 'Mostrar simulações' }).click()
   const panel = page.locator('.sample-ofertas')
   const posts: string[] = []
   page.on('request', (request) => {
@@ -197,4 +202,63 @@ test('a galeria expõe os cinco repositórios públicos, o app e o contato do TC
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(page).toHaveURL(/#contato$/)
   await expect(page.locator('#contato')).toBeInViewport()
+})
+
+test('grade compacta, contador e preferência por simulações', async ({ page }) => {
+  const grid = page.getByRole('button', { name: 'Mostrar grade' })
+  const demos = page.getByRole('button', { name: 'Mostrar simulações' })
+  await expect(grid).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.filter-count')).toHaveText('6 projetos')
+  await expect(page.locator('.grid.compact .cover')).toHaveCount(6)
+  const cols = await page
+    .locator('.grid')
+    .evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length)
+  expect(cols).toBe(page.viewportSize()!.width > 1060 ? 3 : 1)
+  await page.getByRole('button', { name: 'Java', exact: true }).click()
+  await expect(page.locator('.filter-count')).toHaveText('1 projeto')
+  await page.getByText('Explorar projeto').click()
+  await expect(page.getByRole('dialog')).toHaveAccessibleName('Password Game')
+  await page.keyboard.press('Escape')
+  await demos.click()
+  await expect(page.getByRole('article')).toHaveCount(1)
+  await page.reload()
+  await expect(demos).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.sandbox')).toHaveCount(3)
+  await grid.click()
+  await expect(page.locator('.sandbox')).toHaveCount(0)
+})
+
+test('menu de certificados, navegação entre modelos e retorno do foco', async ({ page }) => {
+  const menu = page.getByRole('button', { name: 'Abrir menu' })
+  if (await menu.isVisible()) await menu.click()
+  await page.getByRole('link', { name: 'Certificados' }).click()
+  await expect(page).toHaveURL(/#certificados$/)
+  const list = page.locator('.certificate-list')
+  await expect(list).toBeInViewport()
+  await expect(list.getByText('Exemplo')).toHaveCount(3)
+  const open = list.getByRole('button', { name: /Sololearn/ })
+  await open.click()
+  const modal = page.getByRole('dialog')
+  await expect(modal).toHaveAccessibleName('Desenvolvimento Web')
+  await expect(modal).toContainText('Imagem de exemplo')
+  await page.keyboard.press('ArrowLeft')
+  await expect(modal).toHaveAccessibleName('Inglês intermediário')
+  await modal.getByLabel('Próximo certificado').click()
+  await expect(modal).toHaveAccessibleName('Desenvolvimento Web')
+  await page.keyboard.press('ArrowRight')
+  await expect(modal).toHaveAccessibleName('Formação Profissional')
+  await page.keyboard.press('Escape')
+  await expect(open).toBeFocused()
+  await page.getByLabel('Switch to English').click()
+  await expect(list.getByText('Sample')).toHaveCount(3)
+  await list.getByRole('button', { name: /Web Development/ }).click()
+  await expect(modal).toHaveAccessibleName('Web Development')
+  await modal.getByLabel('Close certificate').click()
+  await expect(modal).toHaveCount(0)
+  for (const img of await list.locator('img').all()) {
+    await img.scrollIntoViewIfNeeded()
+    await expect
+      .poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0)
+  }
 })
