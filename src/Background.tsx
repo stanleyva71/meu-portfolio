@@ -1,70 +1,69 @@
-import { BriefcaseBusiness, GraduationCap, FileText } from 'lucide-react'
-import { FaJava } from 'react-icons/fa6'
 import {
-  SiReact,
-  SiTypescript,
-  SiJavascript,
-  SiTailwindcss,
-  SiHtml5,
-  SiCss,
-  SiPostgresql,
-  SiNodedotjs,
-  SiExpress,
-  SiSpringboot,
-  SiPrisma,
-  SiPython,
-  SiGooglegemini,
-  SiOllama,
-  SiDocker,
-  SiGit,
-  SiRedis,
-  SiGithub,
-} from 'react-icons/si'
+  ArrowRight,
+  ArrowUpRight,
+  BriefcaseBusiness,
+  GraduationCap,
+  FileText,
+  MapPin,
+  UserRound,
+  Languages,
+} from 'lucide-react'
+import { FaLinkedin } from 'react-icons/fa6'
 import { courses } from './Certificates'
-import { resume } from './profile'
+import { linkedin, resume } from './profile'
 import { useText } from './i18n'
+import { Skills } from './Skills'
+import portrait from './images/stanley.webp'
+import './background.css'
 
-const skills = [
-  [
-    ['Front-end', 'Front end'],
-    [
-      [SiReact, 'React', '#5eddfa'],
-      [SiTypescript, 'TypeScript', '#52a8ff'],
-      [SiJavascript, 'JavaScript', '#f7dd55'],
-      [SiHtml5, 'HTML', '#ff724d'],
-      [SiCss, 'CSS', '#b098ee'],
-      [SiTailwindcss, 'Tailwind', '#42c8de'],
-    ],
-  ],
-  [
-    ['Back-end', 'Back end'],
-    [
-      [FaJava, 'Java', '#ff9359'],
-      [SiSpringboot, 'Spring Boot', '#93c953'],
-      [SiNodedotjs, 'Node.js', '#8ccc79'],
-      [SiExpress, 'Express'],
-      [SiPython, 'Python', '#eec668'],
-    ],
-  ],
-  [
-    ['Dados', 'Data'],
-    [
-      [SiPostgresql, 'PostgreSQL', '#78bce3'],
-      [SiPrisma, 'Prisma'],
-      [SiRedis, 'Redis', '#ff6956'],
-    ],
-  ],
-  [
-    ['IA e ferramentas', 'AI and tools'],
-    [
-      [SiGooglegemini, 'Gemini', '#9fa6fc'],
-      [SiOllama, 'Ollama'],
-      [SiDocker, 'Docker', '#479ff9'],
-      [SiGit, 'Git', '#ff6b51'],
-      [SiGithub, 'GitHub'],
-    ],
-  ],
-] as const
+function Profile() {
+  const t = useText()
+  return (
+    <div className="bio-panel profile-panel">
+      <h3 className="card-strip">
+        <span>
+          <UserRound />
+          {t('Perfil', 'Profile')}
+        </span>
+        <i aria-hidden="true" />
+      </h3>
+      <div className="profile-banner">
+        <div>
+          <strong>Stanley Vale</strong>
+          <span>
+            <MapPin /> Barueri, SP
+          </span>
+        </div>
+        <img src={portrait} alt="" loading="lazy" />
+      </div>
+      <div className="bio-copy">
+        <p>
+          {t(
+            'Trabalho com e-commerce e estudo Gestão da TI na Fatec Barueri. Foi cuidando de um catálogo que comecei a pensar em como evitar anúncios de produtos esgotados.',
+            'I work in e-commerce and study IT Management at Fatec Barueri. Managing a product catalog got me thinking about how to avoid advertising out-of-stock items.',
+          )}
+        </p>
+        <p>
+          {t(
+            'Criei um painel de estoque e uma automação para conferir a disponibilidade antes de divulgar ofertas. Hoje estudo Java e desenvolvo aplicações com React e TypeScript.',
+            'I built an inventory dashboard and an automation that checks availability before sharing offers. Today I study Java and build apps with React and TypeScript.',
+          )}
+        </p>
+      </div>
+      <div className="bio-links">
+        <a href={resume} target="_blank" rel="noreferrer">
+          <FileText />
+          {t('Visualizar CV', 'View CV (PT)')}
+        </a>
+        <a href={linkedin} target="_blank" rel="noreferrer">
+          <FaLinkedin />
+          LinkedIn
+          <ArrowUpRight />
+        </a>
+      </div>
+    </div>
+  )
+}
 
 export function Background() {
   const t = useText()
@@ -78,7 +77,7 @@ export function Background() {
           'PavPlas',
           t('Analista de e-commerce · Freelance', 'E-commerce analyst · Freelance'),
           t(
-            'Cuido do catálogo e dos anúncios da loja virtual. A operação passou de 100 vendas em menos de um ano.',
+            'Gerencio o catálogo e os anúncios da loja, que passou de 100 vendas em menos de um ano.',
             'I manage listings and product information for an online store that reached over 100 sales in under a year.',
           ),
         ],
@@ -102,7 +101,7 @@ export function Background() {
           'Fatec Barueri',
           t('Gestão da Tecnologia da Informação', 'Information Technology Management'),
           t(
-            'Curso superior em andamento. No TCC em equipe, desenvolvo um sistema de catálogo e orçamentos para a PavPlas.',
+            'No TCC, desenvolvo com minha equipe o catálogo e o fluxo de orçamentos da PavPlas.',
             'Undergraduate program in progress. For our capstone, my team is building a catalog and quotation system for PavPlas.',
           ),
         ],
@@ -111,110 +110,69 @@ export function Background() {
           'FIEB',
           t('Técnico em Informática', 'Technical diploma in IT'),
           t(
-            'Estudei lógica e programação e participei da criação da Motherboard, uma loja virtual de informática.',
+            'Aprendi lógica e programação e ajudei a criar a loja virtual Motherboard.',
             'I studied programming fundamentals and helped build Motherboard, an online computer hardware store.',
           ),
         ],
       ],
     ],
   ] as const
+
   return (
     <>
-      <section id="sobre-mim" className="block wrap" aria-labelledby="about-title">
-        <div className="section-title">
-          <h2 id="about-title">
-            {t('Sobre mim', 'About me')}
-            <span>.</span>
-          </h2>
-        </div>
-        <div className="about-copy">
-          <div>
-            <p>
-              {t(
-                'Sou de Barueri, SP. No curso técnico da FIEB, ajudei a criar a Motherboard, uma loja virtual de informática. Na PavPlas, passei a trabalhar com o cadastro de produtos e as vendas online.',
-                'I’m from Barueri, Brazil. At FIEB I helped build Motherboard, a computer hardware store. I later worked on product listings and online sales at PavPlas.',
-              )}
-            </p>
+      <section id="sobre-mim" aria-labelledby="about-title">
+        <div className="wrap block">
+          <div className="section-title">
+            <h2 id="about-title">
+              {t('Sobre mim', 'About me')}
+              <span>.</span>
+            </h2>
           </div>
-          <div>
-            <p>
-              {t(
-                'Como saber o que precisa de reposição? Como evitar o anúncio de um produto esgotado? Explorei essas questões no Controle de Estoque e na automação de ofertas no WhatsApp.',
-                'What needs restocking? How can I stop an ad when an item sells out? I explored those questions in Inventory Manager and WhatsApp Offers.',
-              )}
-            </p>
-          </div>
-          <div>
-            <p>
-              {t(
-                'Hoje estudo Gestão da TI na Fatec, aprofundo meus conhecimentos em Java e desenvolvo aplicações com React e TypeScript. Nas horas livres, exploro IA com Python no JARVIS.',
-                'I study IT Management at Fatec, practice Java and build apps with React and TypeScript. In my spare time, I explore AI with Python through JARVIS.',
-              )}
-            </p>
-          </div>
-        </div>
-        <div className="journey-title">
-          <h3 id="history-title">{t('Trajetória', 'My journey')}</h3>
-          <a className="text-link" href={resume} target="_blank" rel="noreferrer">
-            <FileText />
-            {t('Visualizar CV', 'View CV (PT)')}
-          </a>
-        </div>
-        <div className="journey">
-          {history.map(([Icon, label, items]) => (
-            <div key={label} className="panel">
-              <h3>
-                <Icon />
-                {label}
-              </h3>
-              <ol>
-                {items.map(([time, place, role, description]) => (
-                  <li key={place}>
-                    <small>{time}</small>
-                    <h4>{place}</h4>
-                    <strong>{role}</strong>
-                    <p>{description}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ))}
-        </div>
-        <details className="panel training">
-          <summary>{t('Cursos e idiomas', 'Courses and languages')}</summary>
-          <ul>
-            {courses.map((course) => (
-              <li key={course.school}>
-                <strong>{course.school}</strong>
-                {t(...course.title)}
-              </li>
+          <div className="bio-grid">
+            <Profile />
+            {history.map(([Icon, label, items]) => (
+              <div className="bio-panel" key={label}>
+                <h3 className="card-strip">
+                  <span>
+                    <Icon />
+                    {label}
+                  </span>
+                  <i aria-hidden="true" />
+                </h3>
+                <ol className="timeline">
+                  {items.map(([time, place, role, description]) => (
+                    <li key={place}>
+                      <small>{time}</small>
+                      <h4>{place}</h4>
+                      <strong>{role}</strong>
+                      <p>{description}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             ))}
-          </ul>
-        </details>
-      </section>
-      <section id="habilidades" className="wrap block" aria-labelledby="skills-title">
-        <div className="section-title">
-          <h2 id="skills-title">
-            {t('Habilidades', 'Skills')}
-            <span>.</span>
-          </h2>
-        </div>
-        <div className="panel">
-          {skills.map(([label, tech]) => (
-            <div className="tool-row" key={label[0]}>
-              <h3>{t(label[0], label[1])}</h3>
-              <ul className="tools">
-                {tech.map(([Icon, name, color]) => (
-                  <li key={name}>
-                    <Icon color={color} aria-hidden="true" />
-                    {name}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          </div>
+          <details className="courses">
+            <summary>
+              <Languages />
+              {t('Cursos e idiomas', 'Courses and languages')}
+            </summary>
+            <ul>
+              {courses.map((course) => (
+                <li key={course.school}>
+                  <strong>{course.school}</strong>
+                  {t(...course.title)}
+                </li>
+              ))}
+            </ul>
+            <a href="#certificados">
+              {t('Ver certificados', 'View certificates')}
+              <ArrowRight />
+            </a>
+          </details>
         </div>
       </section>
+      <Skills />
     </>
   )
 }

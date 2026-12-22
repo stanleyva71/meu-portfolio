@@ -596,39 +596,9 @@ dialog p {
   margin-top: 28px;
 }
 
-#sobre-mim {
-  border-block: 1px solid var(--line);
-}
-.about-copy {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-}
-.about-copy p {
-  padding-left: 20px;
-  border-left: 2px solid var(--accent-ink);
-  height: 100%;
-}
-.journey-title,
-.section-title,
-.journey h3,
-.tool-row,
-.tools {
+.section-title {
   display: flex;
   align-items: center;
-}
-.journey-title {
-  margin: 56px 0 24px;
-  justify-content: space-between;
-}
-.journey-title h3 {
-  font-size: 31px;
-}
-.journey-title .text-link {
-  margin: 0;
-  color: var(--accent-ink);
-}
-.section-title {
   gap: 26px;
   margin-bottom: 44px;
 }
@@ -647,107 +617,6 @@ dialog p {
   letter-spacing: 0.06em;
 }
 
-.journey {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  overflow: hidden;
-}
-.journey h3 {
-  padding: 20px 30px;
-  gap: 14px;
-  background: var(--soft);
-  font-size: 20px;
-}
-.journey h3 svg {
-  color: var(--gold);
-}
-.journey .panel + div svg {
-  color: var(--rose);
-}
-.journey li {
-  margin: 0 30px;
-  padding: 26px 0;
-}
-.journey li + li,
-.tool-row + .tool-row {
-  border-top: 1px solid var(--line);
-}
-.journey small {
-  font: 14px var(--mono);
-  color: var(--accent-ink);
-}
-.journey h4 {
-  margin: 10px 0 5px;
-  font-size: 21px;
-  letter-spacing: -0.035em;
-}
-.journey p {
-  font-size: 15px;
-  margin-top: 7px;
-}
-.tool-row {
-  gap: 20px;
-  margin: 0 32px;
-  padding: 30px 0;
-}
-.tool-row h3 {
-  font-size: 19px;
-  width: 22%;
-  flex: none;
-}
-.tools {
-  gap: 30px;
-  flex-wrap: wrap;
-  border-left: 1px solid var(--line);
-  padding-left: 36px;
-}
-.tools li {
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  font-size: 14px;
-  min-width: 65px;
-  color: var(--body);
-}
-.tools svg {
-  font-size: 32px;
-  transition: transform 0.25s;
-}
-.tools li:hover svg {
-  transform: translateY(-4px);
-}
-[data-theme='light'] .tools svg {
-  filter: saturate(1.4) brightness(0.7);
-}
-.training {
-  margin-top: 24px;
-}
-.training summary {
-  padding: 22px 30px;
-  cursor: pointer;
-  font-weight: 670;
-}
-.training summary::marker {
-  color: var(--accent);
-}
-.training ul {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  padding: 4px 30px 25px;
-  color: var(--body);
-}
-.training strong {
-  color: var(--ink);
-  display: block;
-  margin-bottom: 5px;
-}
 .channels {
   display: grid;
   gap: 14px;
@@ -886,17 +755,6 @@ footer a,
   .split {
     gap: 32px;
   }
-  .about-copy {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .tools {
-    gap: 18px;
-    padding-left: 18px;
-  }
-  .tool-row {
-    margin: 0 18px;
-  }
   .tech-strip ul {
     gap: 12px;
   }
@@ -938,46 +796,6 @@ footer a,
   }
   .language {
     font-size: 12px;
-  }
-  .tool-row {
-    flex-direction: column;
-    align-items: start;
-    gap: 20px;
-  }
-  .tool-row h3 {
-    width: auto;
-  }
-  .tools {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    width: 100%;
-    padding: 0;
-    gap: 22px 8px;
-    border: 0;
-  }
-  .tools li {
-    min-width: 0;
-    font-size: 12px;
-  }
-  .journey,
-  .training ul {
-    grid-template-columns: 1fr;
-  }
-  .journey h3,
-  .training summary {
-    padding: 18px 20px;
-  }
-  .journey li {
-    margin: 0 20px;
-  }
-  .journey-title {
-    margin-top: 36px;
-  }
-  .section-title {
-    margin-bottom: 26px;
-  }
-  .journey-title h3 {
-    font-size: 26px;
   }
   .socials,
   .intro .actions {
@@ -1086,9 +904,6 @@ footer a,
   .bar .icon-button {
     width: 35px;
   }
-  .tools {
-    grid-template-columns: repeat(3, 1fr);
-  }
   .hero:before {
     clip-path: polygon(100% 53%, 100% 100%, 0% 100%, 0 98%);
   }
@@ -1126,20 +941,6 @@ footer a,
     display: none;
   }
 }
-@media (max-width: 1060px) {
-  .tools {
-    flex: 1;
-  }
-  .tool-row h3 {
-    width: 19%;
-  }
-}
-@media (max-width: 740px) {
-  .tool-row h3 {
-    width: auto;
-  }
-}
-
 .email-line {
   display: flex;
   align-items: center;
