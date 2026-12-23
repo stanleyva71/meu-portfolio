@@ -145,7 +145,7 @@ A prévia de compartilhamento usa [docs/portfolio.jpg](docs/portfolio.jpg).
 
 ## Créditos e licença
 
-- O [portfólio de Matheus Abib](https://matheus-abib-portfolio.netlify.app/) inspirou a organização da galeria. Para a chuva de caracteres, desenvolvi uma [versão em Canvas](src/TerminalRain.tsx) inspirada no [Terminal Rain do React Bits](https://pro.reactbits.dev/docs/components/terminal-rain).
+- Para a chuva de caracteres, desenvolvi uma [versão em Canvas](src/TerminalRain.tsx) inspirada no [Terminal Rain do React Bits](https://pro.reactbits.dev/docs/components/terminal-rain).
 - A galeria usa [SpotlightCard do React Bits](https://reactbits.dev/components/spotlight-card), de David Haz, com ajustes de estilo e suporte à preferência por movimento reduzido. [Licença do componente](src/public/licenses/React-Bits.md).
 - As fontes [Space Grotesk](src/public/licenses/Space-Grotesk.txt) e [DM Sans](src/public/licenses/DM-Sans.txt) são carregadas localmente via Fontsource.
 
