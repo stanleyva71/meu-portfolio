@@ -62,7 +62,7 @@ export function Hero() {
         onPointerMove={trackPointer}
         onPointerLeave={clearPointer}
       >
-        <TerminalRain active={active} />
+        <TerminalRain />
         <div className="hero-light" aria-hidden="true" />
         <div className="wrap intro">
           <div className="intro-copy">

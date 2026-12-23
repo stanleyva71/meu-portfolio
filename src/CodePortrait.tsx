@@ -1,10 +1,9 @@
-import { useRef, useState, type PointerEvent } from 'react'
+import { useRef, useState } from 'react'
 import { CodeXml, Image } from 'lucide-react'
 import portrait from './images/stanley.webp'
 import { useText } from './i18n'
 
 // Generate one sharp, transparent code layer when the local illustration loads.
-// Moving the lens only changes its clipping circle.
 function renderCode(image: HTMLImageElement, canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d')
   if (!ctx) return false
@@ -46,27 +45,6 @@ export function CodePortrait({ active, onToggle }: CodeMode) {
   const t = useText()
   const canvas = useRef<HTMLCanvasElement>(null)
   const [ready, setReady] = useState(false)
-  function follow(event: PointerEvent<HTMLButtonElement>) {
-    if (
-      event.pointerType !== 'mouse' ||
-      !canvas.current ||
-      active ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    )
-      return
-    const panel = event.currentTarget
-    const rect = canvas.current.getBoundingClientRect()
-    const preview = (event.target as Element).closest('.code-label')
-    panel.style.setProperty(
-      '--lens-x',
-      preview ? '49%' : ((event.clientX - rect.left) / rect.width) * 100 + '%',
-    )
-    panel.style.setProperty(
-      '--lens-y',
-      preview ? '39%' : ((event.clientY - rect.top) / rect.height) * 100 + '%',
-    )
-    panel.dataset.lens = 'true'
-  }
   return (
     <>
       <img
@@ -79,28 +57,20 @@ export function CodePortrait({ active, onToggle }: CodeMode) {
           if (canvas.current) setReady(renderCode(event.currentTarget, canvas.current))
         }}
       />
-      <button
-        className="portrait-switch"
-        disabled={!ready}
-        aria-label={active ? t('Ver retrato', 'Show portrait') : t('Modo código', 'Code mode')}
-        aria-pressed={active}
-        onPointerMove={follow}
-        onPointerLeave={(event) => delete event.currentTarget.dataset.lens}
-        onClick={(event) => {
-          delete event.currentTarget.dataset.lens
-          onToggle()
-        }}
-      >
-        <span className="code-layer" aria-hidden="true">
-          <canvas ref={canvas} />
-        </span>
-        {ready && (
-          <span className="code-label">
-            {active ? <Image /> : <CodeXml />}
-            {active ? t('Ver retrato', 'Show portrait') : t('Modo código', 'Code mode')}
-          </span>
-        )}
-      </button>
+      <span className="code-layer" aria-hidden="true">
+        <canvas ref={canvas} />
+      </span>
+      {ready && (
+        <button
+          type="button"
+          className="portrait-switch code-label"
+          aria-pressed={active}
+          onClick={onToggle}
+        >
+          {active ? <Image /> : <CodeXml />}
+          {active ? t('Ver retrato', 'Show portrait') : t('Ver código', 'Show code')}
+        </button>
+      )}
     </>
   )
 }

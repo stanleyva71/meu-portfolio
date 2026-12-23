@@ -36,9 +36,6 @@ function setupRain(ctx: CanvasRenderingContext2D) {
   if (!sheet) return
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
   let visible = false
-  let active = false
-  // Brief preview on entry. Only the explicit code mode runs continuously.
-  let remaining = 4800
   let last = 0
   let frame = 0
   let height = 0
@@ -114,14 +111,13 @@ function setupRain(ctx: CanvasRenderingContext2D) {
       const delta = Math.min(65, elapsed)
       last = now
       draw(delta)
-      if (!active) remaining -= delta
     }
-    frame = active || remaining > 0 ? requestAnimationFrame(tick) : 0
+    frame = requestAnimationFrame(tick)
   }
 
   function sync() {
     cancelAnimationFrame(frame)
-    if (!visible || document.hidden || reduced.matches || (!active && remaining <= 0)) return
+    if (!visible || document.hidden || reduced.matches) return
     last = performance.now()
     frame = requestAnimationFrame(tick)
   }
@@ -135,31 +131,21 @@ function setupRain(ctx: CanvasRenderingContext2D) {
   bounds.observe(canvas)
   reduced.addEventListener('change', sync)
   document.addEventListener('visibilitychange', sync)
-  return {
-    setActive(value: boolean) {
-      active = value
-      sync()
-    },
-    dispose() {
-      cancelAnimationFrame(frame)
-      bounds.disconnect()
-      view.disconnect()
-      reduced.removeEventListener('change', sync)
-      document.removeEventListener('visibilitychange', sync)
-    },
+  return () => {
+    cancelAnimationFrame(frame)
+    bounds.disconnect()
+    view.disconnect()
+    reduced.removeEventListener('change', sync)
+    document.removeEventListener('visibilitychange', sync)
   }
 }
 
-export function TerminalRain({ active }: { active: boolean }) {
+export function TerminalRain() {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const effect = useRef<ReturnType<typeof setupRain>>(undefined)
   useEffect(() => {
     const ctx = canvas.current?.getContext('2d')
-    if (!ctx) return
-    effect.current = setupRain(ctx)
-    return () => effect.current?.dispose()
+    if (ctx) return setupRain(ctx)
   }, [])
-  useEffect(() => effect.current?.setActive(active), [active])
   return (
     <div className="terminal-rain" aria-hidden="true">
       <canvas ref={canvas} />

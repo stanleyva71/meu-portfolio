@@ -1,21 +1,3 @@
-@property --lens-radius {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 0%;
-}
-
-.portrait-switch {
-  position: absolute;
-  inset: 0;
-  cursor: crosshair;
-}
-.portrait-switch:disabled {
-  pointer-events: none;
-  opacity: 0;
-}
-.portrait-switch:focus-visible {
-  outline: none;
-}
 .code-layer {
   position: absolute;
   bottom: -5%;
@@ -29,12 +11,10 @@
   display: block;
   width: 100%;
   height: 100%;
-  clip-path: circle(var(--lens-radius) at var(--lens-x, 50%) var(--lens-y, 50%));
-  transition: --lens-radius 0.48s cubic-bezier(0.22, 0.68, 0.25, 1);
-  pointer-events: none;
+  opacity: 0;
 }
-.portrait-switch[aria-pressed='true'] canvas {
-  --lens-radius: 170%;
+.hero[data-code='true'] .code-layer canvas {
+  opacity: 1;
 }
 .code-label {
   position: absolute;
@@ -64,11 +44,11 @@
   width: 18px;
   height: 18px;
 }
-.portrait-switch:focus-visible .code-label {
+.code-label:focus-visible {
   outline: 3px solid white;
   outline-offset: 4px;
 }
-.portrait-switch[aria-pressed='true'] .code-label,
+.code-label[aria-pressed='true'],
 .code-label:hover {
   background: #ffcd88;
   color: #281b16;
@@ -138,9 +118,8 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .portrait-switch[data-lens]:not([aria-pressed='true']) canvas {
-    --lens-radius: 17%;
-    transition-duration: 0.24s;
+  .code-layer canvas {
+    transition: opacity 0.35s ease;
   }
   .orbit,
   .sketch,
@@ -184,30 +163,6 @@
   }
   .hero:hover .hero-light {
     opacity: 1;
-  }
-  .code-layer::after {
-    content: '';
-    position: absolute;
-    width: 37.67%;
-    aspect-ratio: 1;
-    box-sizing: border-box;
-    border-radius: 50%;
-    pointer-events: none;
-    left: var(--lens-x, 50%);
-    top: var(--lens-y, 50%);
-    border: 1.5px solid #ffde99;
-    box-shadow:
-      0 0 11px #ffa43b,
-      inset 0 0 18px #ffb44569;
-    transform: translate(-50%, -50%) scale(0.75);
-    opacity: 0;
-    transition:
-      opacity 0.18s,
-      transform 0.22s;
-  }
-  .portrait-switch[data-lens] .code-layer::after {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
   }
 }
 @keyframes trail {
@@ -407,7 +362,7 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .portrait-switch[aria-pressed='true'] .code-layer::before {
+  .hero[data-code='true'] .code-layer::before {
     content: '';
     position: absolute;
     z-index: 1;

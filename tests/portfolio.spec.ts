@@ -268,7 +268,7 @@ test('modo código funciona com toque, teclado, troca de idioma e movimento redu
 }) => {
   const toggle = page.locator('.portrait-switch')
   await expect(toggle).toBeEnabled()
-  await expect(toggle).toHaveAccessibleName('Modo código')
+  await expect(toggle).toHaveAccessibleName('Ver código')
   await expect(toggle).toHaveAttribute('aria-pressed', 'false')
   await toggle.hover()
   await expect(toggle).not.toHaveAttribute('data-lens', 'true')
@@ -276,8 +276,8 @@ test('modo código funciona com toque, teclado, troca de idioma e movimento redu
   if (test.info().project.use.hasTouch) await toggle.tap()
   else await toggle.press('Enter')
   await expect(toggle).toHaveAttribute('aria-pressed', 'true')
-  const canvas = toggle.locator('canvas')
-  await expect(canvas).toHaveCSS('clip-path', /170%/)
+  const canvas = page.locator('.code-layer canvas')
+  await expect(canvas).toHaveCSS('opacity', '1')
   expect(
     await canvas.evaluate(
       (node: HTMLCanvasElement) =>
@@ -288,18 +288,19 @@ test('modo código funciona com toque, teclado, troca de idioma e movimento redu
   await expect(toggle).toHaveAccessibleName('Show portrait')
   await toggle.press('Space')
   await expect(toggle).toHaveAttribute('aria-pressed', 'false')
-  await expect(canvas).toHaveCSS('clip-path', /circle\(0%/)
+  await expect(canvas).toHaveCSS('opacity', '0')
 })
 
-test('lente do retrato, movimento da galeria e transição do tema', async ({ page }) => {
+test('retrato sem lente, movimento da galeria e transição do tema', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.reload()
   const toggle = page.locator('.portrait-switch')
-  await toggle.hover()
-  await expect(toggle).toHaveAttribute('data-lens', 'true')
-  await expect(toggle.locator('canvas')).toHaveCSS('clip-path', /17%/)
-  await page.mouse.move(3, 4)
-  await expect(toggle).not.toHaveAttribute('data-lens', 'true')
+  const photo = page.locator('.portrait img')
+  await photo.hover()
+  await expect(page.locator('.code-layer canvas')).toHaveCSS('opacity', '0')
+  await photo.click()
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  await expect(page.locator('.code-layer canvas')).toHaveCSS('opacity', '0')
   await page.getByLabel('Ativar tema claro').click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   await expect(page.getByLabel('Ativar tema escuro')).toBeVisible()
@@ -346,7 +347,7 @@ test('filtros alinhados e modo código sobre o retrato em telas estreitas', asyn
         el.getBoundingClientRect(),
       )
       const photo = box('.portrait img')
-      const code = box('.portrait-switch canvas')
+      const code = box('.code-layer canvas')
       const count = box('.filter-count')
       const controls = box('.view-tools')
       return {
@@ -389,6 +390,11 @@ test('chuva da capa acompanha o modo código e pausa com movimento reduzido', as
       }),
     )
     .toBe(true)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  // Guard against the old 4.8-second preview timeout in portrait mode.
+  await page.waitForTimeout(5500)
+  await expect.poll(changed).toBe(true)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.locator('.code-label').click()
   await expect(rain).toHaveCSS('opacity', '1')
   expect(await changed()).toBe(false)
