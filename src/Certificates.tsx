@@ -1,3 +1,4 @@
+import { Decode } from './Decode'
 import { useState, useLayoutEffect, useRef } from 'react'
 import { ArrowLeft, ArrowRight, Maximize2, X } from 'lucide-react'
 import { useText } from './i18n'
@@ -99,7 +100,7 @@ export function Certificates() {
       <div className="wrap block">
         <div className="section-title">
           <h2 id="certificates-title">
-            {t('Certificados', 'Certificates')}
+            <Decode>{t('Certificados', 'Certificates')}</Decode>
             <span>.</span>
           </h2>
         </div>

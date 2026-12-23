@@ -8,7 +8,24 @@ Sou estudante de Gestão da Tecnologia da Informação na Fatec Barueri e técni
 
 [Modo código](docs/modo-codigo.jpg) · [Prévia no celular](docs/celular.jpg) · [Projetos no celular](docs/projetos-celular.jpg) · [Grade de projetos](docs/projetos.jpg) · [Certificados](docs/certificados.jpg) · [Detalhes de um projeto](docs/projeto.jpg)
 
+## Modo desenvolvedor
+
+Digite `D`, `E`, `V` em sequência fora dos campos de texto ou toque no ícone de terminal no rodapé. Use `status`, `stack`, `projects`, `github` ou `help` para explorar o portfólio. O terminal reconhece apenas os comandos da lista e funciona localmente. Para voltar ao site, use `exit`, Esc ou o botão no topo.
+
+[Prévia do terminal](docs/dev.jpg) · [Painel de atividade](docs/github.jpg)
+
+## GitHub
+
+O painel abaixo de Habilidades consulta a API REST pública do GitHub quando se aproxima da tela. Refaz a consulta a cada cinco minutos enquanto estiver visível e oferece atualização manual. As consultas usam o navegador do visitante, sem tokens. O painel reaproveita o histórico dos repositórios sem novos envios.
+
+- O mapa de 52 semanas conta commits de `stanleyva71` nas branches padrão dos próprios repositórios públicos, por data de autoria em UTC. O calendário do perfil também considera outras atividades. Use as setas, o mouse ou o toque para consultar um dia.
+- A barra agrupa os repositórios por linguagem principal informada pelo GitHub. Projetos sem linguagem identificada entram somente no total de repositórios.
+- A lista de commits aponta para as alterações e a de projetos segue a data do último envio. Se a API estiver indisponível, o painel identifica a cópia salva com sua data. Sem cache, exibe o levantamento público de 22/12/2026, ordenado pelo último commit encontrado em cada repositório.
+
 ## Efeitos visuais
+
+- Os títulos revelam o texto na entrada da seção. Os botões principais acompanham o mouse e a capa do projeto se expande ao abrir os detalhes. A preferência por movimento reduzido desativa esses efeitos.
+
 
 - Clique, toque ou pressione Enter em **Ver código** para revelar o retrato em caracteres. **Ver retrato** restaura a ilustração.
 - A diagonal da capa traz uma chuva de caracteres em duas camadas com rastros em `#f4b577`. A chuva é contínua nas duas versões do retrato. A animação pausa fora da tela, em abas ocultas ou com a preferência de movimento reduzido. Implementação própria em React e Canvas, inspirada no [Terminal Rain do React Bits](https://pro.reactbits.dev/docs/components/terminal-rain).
@@ -56,6 +73,9 @@ O endereço local aparece no terminal. Para verificar a tipagem e compilar a ver
 
 | Arquivo | Conteúdo |
 | --- | --- |
+| [src/DeveloperMode.tsx](src/DeveloperMode.tsx) | Terminal, comandos e atalho |
+| [src/GitHubActivity.tsx](src/GitHubActivity.tsx) e [src/activity.ts](src/activity.ts) | Mapa, consultas públicas e cache |
+| [src/Decode.tsx](src/Decode.tsx) | Animação dos títulos |
 | [src/profile.ts](src/profile.ts) | Projetos, tecnologias, categorias e links |
 | [src/CodePortrait.tsx](src/CodePortrait.tsx) | Retrato em caracteres e órbitas |
 | [src/effects.ts](src/effects.ts) e [src/motion.css](src/motion.css) | Interações, transição de tema e movimento |

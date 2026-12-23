@@ -1,3 +1,4 @@
+import { Decode } from './Decode'
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   ArrowUpRight,
@@ -22,7 +23,7 @@ import { projects, filters, github, type Filter, type Project } from './profile'
 import { LanguageContext, useText, savePreference } from './i18n'
 import { englishProjects } from './translations'
 import SpotlightCard from './bits/SpotlightCard'
-import { trackPointer, clearPointer } from './effects'
+import { expandCover, trackPointer, clearPointer } from './effects'
 import './projects.css'
 import { ProjectDemo } from './ProjectDemo'
 
@@ -114,6 +115,7 @@ function idFromLocation() {
 }
 
 type DetailProps = {
+  source: DOMRect | null
   project: Project
   position: number
   count: number
@@ -154,7 +156,7 @@ function Flow({ id }: { id: string }) {
   )
 }
 
-function Details({ project, position, count, move, close }: DetailProps) {
+function Details({ source, project, position, count, move, close }: DetailProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [zoom, setZoom] = useState(false)
   const [copy, setCopy] = useState<'idle' | 'done' | 'fallback'>('idle')
@@ -162,7 +164,11 @@ function Details({ project, position, count, move, close }: DetailProps) {
   useLayoutEffect(() => {
     const element = dialog.current!
     element.showModal()
-    return () => element.close()
+    const motion = expandCover(element, source)
+    return () => {
+      motion?.cancel()
+      element.close()
+    }
   }, [])
   useLayoutEffect(() => {
     setZoom(false)
@@ -243,7 +249,7 @@ function Details({ project, position, count, move, close }: DetailProps) {
         )}
         <div className={zoom ? 'case expanded' : 'case'}>
           <div className="visual">
-            <div className="picture">
+            <div key={project.id} className="picture">
               <Cover project={project} />
             </div>
             {project.image && (
@@ -349,6 +355,7 @@ export function Projects() {
     savePreference('sv-layout', showDemos ? 'demos' : 'grid')
   }
   const [filter, setFilter] = useState<Filter>('Todos')
+  const source = useRef<DOMRect | null>(null)
   const [selected, setSelected] = useState(idFromLocation)
   const visible = projects.filter((project) => filter === 'Todos' || project.category === filter)
   const index = visible.findIndex((item) => item.id === selected)
@@ -356,6 +363,7 @@ export function Projects() {
 
   useEffect(() => {
     function followHash() {
+      source.current = null
       const id = idFromLocation()
       if (id) setFilter(history.state?.projectFilter ?? 'Todos')
       setSelected(id)
@@ -385,7 +393,7 @@ export function Projects() {
       <div className="wrap block">
         <div className="section-title">
           <h2 id="projects-title">
-            {t('Projetos', 'Projects')}
+            <Decode>{t('Projetos', 'Projects')}</Decode>
             <span>.</span>
           </h2>
         </div>
@@ -457,7 +465,17 @@ export function Projects() {
                   <div className="card-body">
                     {demos && <small>{project.kind}</small>}
                     <h3>
-                      <button aria-haspopup="dialog" onClick={() => select(project.id)}>
+                      <button
+                        aria-haspopup="dialog"
+                        onClick={(event) => {
+                          source.current =
+                            event.currentTarget
+                              .closest('article')
+                              ?.querySelector('.cover')
+                              ?.getBoundingClientRect() ?? null
+                          select(project.id)
+                        }}
+                      >
                         <span className="project-name">{project.name}</span>
                         {demos ? (
                           <ArrowUpRight aria-hidden="true" />
@@ -486,6 +504,7 @@ export function Projects() {
         </div>
         {index !== -1 && (
           <Details
+            source={source.current}
             project={localize(visible[index], en)}
             position={index}
             count={visible.length}

@@ -64,10 +64,10 @@ test('formulário mantém os dados em caso de erro e limpa após sucesso', async
   expect(attempts).toBe(0)
   await message.fill('Mensagem local')
   await submit.click()
-  await expect(page.getByRole('status')).toContainText('Não foi possível enviar')
+  await expect(page.locator('#contato').getByRole('status')).toContainText('Não foi possível enviar')
   await expect(message).toHaveValue('Mensagem local')
   await submit.click()
-  await expect(page.getByRole('status')).toContainText('Mensagem enviada')
+  await expect(page.locator('#contato').getByRole('status')).toContainText('Mensagem enviada')
   await expect(message).toHaveValue('')
 })
 
@@ -409,4 +409,104 @@ test('chuva da capa acompanha o modo código e pausa com movimento reduzido', as
   await expect.poll(changed).toBe(false)
   await toggle.press('Enter')
   await expect(rain).not.toHaveCSS('opacity', '1')
+})
+
+test('DEV respeita formulários, fecha com Escape e preserva o tema e a posição', async ({ page }) => {
+  const name = page.getByLabel('Nome', { exact: true })
+  await name.pressSequentially('dev')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await name.blur()
+  const scroll = await page.evaluate(() => scrollY)
+  await page.keyboard.type('dev')
+  const consoleView = page.getByRole('dialog', { name: 'Modo desenvolvedor' })
+  await expect(consoleView).toBeVisible()
+  await expect(consoleView.locator('canvas')).toBeVisible()
+  const cmd = consoleView.getByLabel('Comando')
+  await expect(cmd).toHaveValue('')
+  await cmd.fill('stack')
+  await cmd.press('Enter')
+  await expect(consoleView.getByRole('log')).toContainText('Canvas 2D')
+  await consoleView.getByRole('button', { name: 'projects', exact: true }).click()
+  await expect(consoleView.locator('ol li')).toHaveCount(6)
+  await consoleView.getByText('Ocultar chuva').click()
+  await expect(consoleView.locator('canvas')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(consoleView).toHaveCount(0)
+  expect(await page.evaluate(() => scrollY)).toBe(scroll)
+  await expect(name).toHaveValue('dev')
+  await page.getByRole('button', { name: 'Modo desenvolvedor' }).click()
+  await consoleView.getByText('Voltar ao site').click()
+  await expect(page.getByRole('button', { name: 'Modo desenvolvedor' })).toBeFocused()
+})
+
+test('GitHub atualiza os dados públicos, mantém o cache quando a API falha e aceita teclado', async ({
+  page,
+}) => {
+  let failed = false
+  let calls = 0
+  const now = new Date().toISOString()
+  await page.route('https://api.github.com/**', (route) => {
+    const url = new URL(route.request().url())
+    const headers = { 'Access-Control-Allow-Origin': '*' }
+    if (failed) return route.fulfill({ status: 403, headers })
+    if (url.pathname === '/users/stanleyva71/repos')
+      return route.fulfill({
+        headers,
+        json: [
+          { name: 'exemplo', size: 42, language: 'Java', private: false, pushed_at: now },
+          { name: 'oculto', size: 5, language: 'Python', private: true, pushed_at: now },
+        ],
+      })
+    expect(url.pathname).toBe('/repos/stanleyva71/exemplo/commits')
+    expect(url.searchParams.get('author')).toBe('stanleyva71')
+    calls++
+    return route.fulfill({
+      headers,
+      json: [
+        {
+          sha: 'abcdef0123456789',
+          commit: { message: 'Nova versão\n\nDescrição', author: { date: now } },
+        },
+      ],
+    })
+  })
+  const panel = page.locator('#github')
+  await panel.scrollIntoViewIfNeeded()
+  await expect(panel).toContainText('Nova versão')
+  await expect(panel).not.toContainText('oculto')
+  await expect(panel.locator('.language-key')).toContainText('Java')
+  await expect(panel.locator('.heat i').last()).toHaveAttribute('data-level', '1')
+  await panel.locator('.heat').press('ArrowLeft')
+  await expect(panel.locator('.heat .chosen')).toHaveCount(1)
+  await page.reload()
+  await panel.scrollIntoViewIfNeeded()
+  await expect(panel).toContainText('Nova versão')
+  expect(calls).toBe(1)
+  failed = true
+  await panel.getByLabel('Atualizar dados do GitHub').click()
+  await expect(panel.getByRole('status')).toContainText('Cópia de')
+  await expect(panel).toContainText('Nova versão')
+})
+
+test('efeitos visuais respeitam as preferências de movimento', async ({ page }, info) => {
+  const title = page.locator('#projects-title')
+  await title.scrollIntoViewIfNeeded()
+  await expect(title.locator('i')).toBeEmpty()
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/?motion=on')
+  await expect(title).not.toBeInViewport()
+  const primary = page.locator('.intro .primary')
+  if (!info.project.use.hasTouch) {
+    await primary.hover({ position: { x: 18, y: 20 } })
+    await expect(primary).not.toHaveCSS('translate', 'none')
+    await page.mouse.move(1, 1)
+    await expect(primary).toHaveCSS('translate', 'none')
+  }
+  await page.evaluate(() => document.querySelector('#projetos')!.scrollIntoView({ behavior: 'instant' }))
+  await expect(title.locator('i')).not.toBeEmpty()
+  await expect(title.locator('i')).toBeEmpty()
+  await page.locator('article h3 button').first().click()
+  await expect(page.locator('dialog.from-cover')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
 })

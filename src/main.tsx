@@ -1,6 +1,6 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { revealTheme, useScrollEffects } from './effects'
+import { revealTheme, useScrollEffects, useMagnets } from './effects'
 import { createRoot } from 'react-dom/client'
 import { ArrowUp, Menu, Moon, Sun, X, Download } from 'lucide-react'
 import '@fontsource-variable/dm-sans'
@@ -8,6 +8,8 @@ import '@fontsource-variable/space-grotesk'
 import './style.css'
 import { resume } from './profile'
 import { Hero } from './Hero'
+import { DeveloperMode } from './DeveloperMode'
+import { GitHubActivity } from './GitHubActivity'
 import { Projects } from './Projects'
 import { Certificates } from './Certificates'
 import { Contact } from './Contact'
@@ -134,6 +136,7 @@ function Header({ changeLanguage }: { changeLanguage: () => void }) {
 
 function App() {
   useScrollEffects()
+  useMagnets()
   const [language, setLanguage] = useState<Language>(
     document.documentElement.lang === 'en' ? 'en' : 'pt',
   )
@@ -159,11 +162,13 @@ function App() {
         <Hero />
         <Projects />
         <Background />
+        <GitHubActivity />
         <Certificates />
         <Contact />
       </main>
       <footer className="wrap">
         <span>© {new Date().getFullYear()} Stanley Vale</span>
+        <DeveloperMode />
         <a href="#home">
           {en ? 'Back to top' : 'Voltar ao topo'} <ArrowUp />
         </a>

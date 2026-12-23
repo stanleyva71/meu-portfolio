@@ -1,3 +1,4 @@
+import { Decode } from './Decode'
 import { useState, useEffect, type FormEvent } from 'react'
 import { Mail, Phone, Send, Copy, Check } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa6'
@@ -71,7 +72,7 @@ export function Contact() {
       <div className="wrap block split">
         <div>
           <h2 id="contact-title">
-            {t('Vamos conversar', 'Let’s talk')}
+            <Decode>{t('Vamos conversar', 'Let’s talk')}</Decode>
             <span>?</span>
           </h2>
           <p>

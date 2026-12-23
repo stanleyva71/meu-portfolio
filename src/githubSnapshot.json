@@ -1,0 +1,252 @@
+[
+  {
+    "name": "JARVAN",
+    "language": "Python",
+    "updated": "2026-11-29T08:44:34.000Z",
+    "days": {
+      "2026-11-29": 1,
+      "2026-11-25": 1,
+      "2026-11-24": 2,
+      "2026-11-21": 13,
+      "2026-11-14": 1,
+      "2026-11-10": 1
+    },
+    "latest": [
+      {
+        "date": "2026-11-29T08:44:34.000Z",
+        "sha": "48b8a1a9d01fae11c1d29be4c7250dfc4823d7de",
+        "title": "Leon"
+      },
+      {
+        "date": "2026-11-25T00:12:21.000Z",
+        "sha": "eb8fbea4acf02b33cd0c3c25fafbd5276716e4ab",
+        "title": "leon"
+      },
+      {
+        "date": "2026-11-24T23:34:59.000Z",
+        "sha": "d56551f8266ea469c12ed1515478f6f099f36b25",
+        "title": "Leon voz"
+      }
+    ]
+  },
+  {
+    "name": "controle-estoque-react",
+    "language": "TypeScript",
+    "updated": "2026-09-26T18:09:50.000Z",
+    "days": {
+      "2026-09-26": 1,
+      "2026-09-15": 4,
+      "2026-09-14": 6,
+      "2026-09-13": 6,
+      "2026-09-12": 2,
+      "2026-09-09": 2,
+      "2026-09-08": 2,
+      "2026-09-07": 2,
+      "2026-09-04": 3,
+      "2026-09-02": 7,
+      "2026-09-01": 1,
+      "2026-08-25": 1,
+      "2026-08-23": 7,
+      "2026-08-18": 1,
+      "2026-08-15": 1,
+      "2026-08-04": 16,
+      "2026-08-03": 1
+    },
+    "latest": [
+      {
+        "date": "2026-09-26T18:09:50.000Z",
+        "sha": "58349c573f9df5815a60148d7828092e5365b11d",
+        "title": "Trocar de excluir usuario para desativar usuario"
+      },
+      {
+        "date": "2026-09-15T21:37:31.000Z",
+        "sha": "ea19dc5f55f20c32da7066a7989591c2a2c2a737",
+        "title": "fix: autenticar chamadas da IA\""
+      },
+      {
+        "date": "2026-09-15T21:37:31.000Z",
+        "sha": "3fde787b089cb756562748396ed58fa3659f21b1",
+        "title": "fix: corrigir integração da IA com API em produção"
+      }
+    ]
+  },
+  {
+    "name": "projeto-n8n-automacao-vendas",
+    "language": null,
+    "updated": "2026-09-23T21:14:30.000Z",
+    "days": {
+      "2026-09-23": 2
+    },
+    "latest": [
+      {
+        "date": "2026-09-23T21:14:30.000Z",
+        "sha": "8d0e9285ffb15934bc468c11cf736f235201d747",
+        "title": "Update README.md"
+      },
+      {
+        "date": "2026-09-23T21:11:02.000Z",
+        "sha": "f2d89810aceb046fdf9e64098a5fbfa4ff294e10",
+        "title": "automacao de vendas projeto n8n"
+      }
+    ]
+  },
+  {
+    "name": "meu-portfolio",
+    "language": "JavaScript",
+    "updated": "2026-09-14T19:03:59.000Z",
+    "days": {
+      "2026-09-14": 2,
+      "2026-08-29": 3,
+      "2026-08-28": 2,
+      "2026-08-27": 1,
+      "2026-08-04": 1,
+      "2026-06-25": 2,
+      "2026-05-03": 6
+    },
+    "latest": [
+      {
+        "date": "2026-09-14T19:03:59.000Z",
+        "sha": "1d1b60f52e71e6eaca9d6da8edb4c1c78fd95e29",
+        "title": "Replace old screenshot with new image"
+      },
+      {
+        "date": "2026-09-14T19:01:32.000Z",
+        "sha": "dccc939fd5145ab2582804a7806cd198fa96f27d",
+        "title": "ajuste"
+      },
+      {
+        "date": "2026-08-29T22:12:32.000Z",
+        "sha": "e3aa398298c1ef53b420f12fcf96330f36862ebe",
+        "title": "Update README.md"
+      }
+    ]
+  },
+  {
+    "name": "stanleyva71",
+    "language": null,
+    "updated": "2026-09-14T18:59:53.000Z",
+    "days": {
+      "2026-09-14": 1,
+      "2026-08-29": 2,
+      "2026-08-27": 2,
+      "2026-08-12": 1,
+      "2026-04-24": 8
+    },
+    "latest": [
+      {
+        "date": "2026-09-14T18:59:53.000Z",
+        "sha": "d81b59f3078626ab915d4a2bd2161483cb5dd66e",
+        "title": "Update README.md"
+      },
+      {
+        "date": "2026-08-29T22:13:39.000Z",
+        "sha": "fa8407877f896e58d54a457ce1fa0d33e1e567bf",
+        "title": "Update images in README.md"
+      },
+      {
+        "date": "2026-08-29T22:08:39.000Z",
+        "sha": "ff38ea4136b08ca045ef322eef247dd17f9220b3",
+        "title": "Update introduction text in README"
+      }
+    ]
+  },
+  {
+    "name": "motherboard-ecommerce",
+    "language": "HTML",
+    "updated": "2026-08-27T01:35:46.000Z",
+    "days": {
+      "2026-08-27": 1,
+      "2026-08-26": 1,
+      "2026-05-03": 2,
+      "2026-04-21": 3,
+      "2025-10-28": 2,
+      "2025-10-26": 1
+    },
+    "latest": [
+      {
+        "date": "2026-08-27T01:35:46.000Z",
+        "sha": "603248f633fdb910d3e453f57432204664129d6d",
+        "title": "correcoes"
+      },
+      {
+        "date": "2026-08-26T23:27:50.000Z",
+        "sha": "6f530dc9252e4ce7f864918ec330656a29e30385",
+        "title": "Update README.md"
+      },
+      {
+        "date": "2026-05-03T22:34:33.000Z",
+        "sha": "49a2ffad370d0191797443a79d864cb9bd1829b3",
+        "title": "Update README.md"
+      }
+    ]
+  },
+  {
+    "name": "password-game",
+    "language": "Java",
+    "updated": "2026-08-27T00:52:36.000Z",
+    "days": {
+      "2026-08-27": 1,
+      "2026-05-03": 1,
+      "2026-04-21": 1,
+      "2026-04-17": 1
+    },
+    "latest": [
+      {
+        "date": "2026-08-27T00:52:36.000Z",
+        "sha": "9fe6a2fcca64d766a84dd97a9b5a793e7e374c6c",
+        "title": "Update README with image and game details"
+      },
+      {
+        "date": "2026-05-03T22:18:28.000Z",
+        "sha": "8a042fa06680da00d13f9b6b317e3e541dabf0bf",
+        "title": "Create README.md"
+      },
+      {
+        "date": "2026-04-21T17:32:05.000Z",
+        "sha": "3b9a1a09b7a3cc14ab738b984bcaa681d7f7374f",
+        "title": "Update PasswordGame.java"
+      }
+    ]
+  },
+  {
+    "name": "Exercicios-Python",
+    "language": "Python",
+    "updated": "2026-08-22T02:08:44.000Z",
+    "days": {
+      "2026-08-22": 1
+    },
+    "latest": [
+      {
+        "date": "2026-08-22T02:08:44.000Z",
+        "sha": "ed637af0e736f7b2824dc8def677cf755ea74d40",
+        "title": "Exercicios de Python"
+      }
+    ]
+  },
+  {
+    "name": "exercicios-java",
+    "language": "Java",
+    "updated": "2026-05-10T18:55:42.000Z",
+    "days": {
+      "2026-05-10": 1,
+      "2026-05-03": 3
+    },
+    "latest": [
+      {
+        "date": "2026-05-10T18:55:42.000Z",
+        "sha": "cd065ad3511d75d44b2e40dc4e552d9d66778ed7",
+        "title": "Add Polymorphism to the topics list"
+      },
+      {
+        "date": "2026-05-03T22:15:04.000Z",
+        "sha": "00f98b8414f4341c5910d6b8ff25504f0348c05e",
+        "title": "Update README.md"
+      },
+      {
+        "date": "2026-05-03T22:09:01.000Z",
+        "sha": "1217441898f7bc53242a43457fce4fd5d834d3af",
+        "title": "Adicionando exercícios Java"
+      }
+    ]
+  }
+]

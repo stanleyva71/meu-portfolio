@@ -256,7 +256,7 @@
     color: var(--ink);
     transform: translateY(-1px) scale(1.025);
   }
-  dialog[open] {
+  dialog[open]:not(.from-cover, .dev-mode) {
     animation: pop-in 0.28s cubic-bezier(0.18, 0.75, 0.22, 1);
   }
   dialog[open]::backdrop {
@@ -439,5 +439,55 @@
 @media (forced-colors: active) {
   .terminal-rain {
     display: none;
+  }
+}
+.decode {
+  display: inline-block;
+  position: relative;
+  font-weight: inherit;
+}
+.decode:has(i:not(:empty)) {
+  color: transparent;
+}
+.decode i {
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--accent-ink);
+  font-style: normal;
+  pointer-events: none;
+  user-select: none;
+  mask-image: linear-gradient(90deg, black 93%, transparent);
+}
+dialog.from-cover {
+  transform-origin: top left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro .btn,
+  .bar .cv,
+  #contato .btn {
+    transition:
+      translate 0.26s cubic-bezier(0.18, 0.75, 0.18, 1),
+      transform 0.2s,
+      background 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .detail-body,
+  .detail .flow {
+    animation: detail-in 0.44s 0.12s ease-out backwards;
+  }
+  .detail .picture {
+    animation: detail-in 0.3s ease-out;
+  }
+  .grid .card {
+    animation: detail-in 0.36s ease-out;
+  }
+}
+@keyframes detail-in {
+  from {
+    opacity: 0.15;
+    translate: 0 9px;
   }
 }

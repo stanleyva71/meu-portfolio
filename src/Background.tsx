@@ -1,3 +1,4 @@
+import { Decode } from './Decode'
 import { BriefcaseBusiness, GraduationCap, FileText } from 'lucide-react'
 import { FaJava } from 'react-icons/fa6'
 import {
@@ -125,7 +126,7 @@ export function Background() {
       <section id="sobre-mim" className="block wrap" aria-labelledby="about-title">
         <div className="section-title">
           <h2 id="about-title">
-            {t('Sobre mim', 'About me')}
+            <Decode>{t('Sobre mim', 'About me')}</Decode>
             <span>.</span>
           </h2>
           <LightWave />
@@ -203,7 +204,7 @@ export function Background() {
       <section id="habilidades" className="wrap block" aria-labelledby="skills-title">
         <div className="section-title">
           <h2 id="skills-title">
-            {t('Habilidades', 'Skills')}
+            <Decode>{t('Habilidades', 'Skills')}</Decode>
             <span>.</span>
           </h2>
           <LightWave />
