@@ -1,6 +1,8 @@
-# <img src="sv.svg" alt="" width="36" height="36" align="absmiddle"> Stanley Vale · Portfólio
+# <img src="sv.svg" alt="" width="42" height="42" align="absmiddle"> Stanley Vale · Portfólio
 
-**Desenvolvedor Full Stack** · Barueri, SP · Buscando estágio em desenvolvimento de software
+[![Capa do portfólio com meu retrato ilustrado, apresentação e atalhos para os projetos](docs/portfolio.jpg)](https://stanleyva71.github.io/meu-portfolio/)
+
+**Desenvolvedor Full Stack** · São Paulo, SP · Buscando estágio em desenvolvimento de software
 
 **[Visitar o portfólio ↗](https://stanleyva71.github.io/meu-portfolio/)** · [Currículo em PDF](assets/CV-STANLEY.pdf) &nbsp; | &nbsp; <a href="https://www.linkedin.com/in/stanleyvale/"><img src="https://skillicons.dev/icons?i=linkedin" width="20" height="20" alt="" align="absmiddle"> LinkedIn</a> &nbsp; <a href="https://github.com/stanleyva71"><img src="https://skillicons.dev/icons?i=github" width="20" height="20" alt="" align="absmiddle"> GitHub</a> &nbsp; <a href="mailto:stanleyva71@gmail.com"><img src="https://skillicons.dev/icons?i=gmail" width="20" height="20" alt="" align="absmiddle"> E-mail</a>
 
@@ -9,8 +11,6 @@ Estudo Gestão da Tecnologia da Informação na Fatec Barueri e trabalho com com
 Criei uma automação que consulta o estoque na hora do envio e bloqueia a mensagem se o produto tiver acabado. Essa é uma das três simulações que você pode testar no meu portfólio. Desenvolvi o site em **React e TypeScript** para apresentar seis projetos de desenvolvimento web, automação, inteligência artificial e Java.
 
 [Projetos](#projetos) · [Por dentro do site](#por-dentro-do-site) · [Experiência](#experiência) · [Formação e cursos](#formação-e-cursos) · [Tecnologias](#tecnologias) · [Desenvolvimento local](#desenvolvimento-local)
-
-[![Capa do portfólio com meu retrato ilustrado, apresentação e atalhos para os projetos](docs/portfolio.jpg)](https://stanleyva71.github.io/meu-portfolio/)
 
 ## Projetos
 
