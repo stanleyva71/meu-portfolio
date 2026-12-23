@@ -1,0 +1,241 @@
+.dev-trigger {
+  padding: 9px;
+  border-radius: 8px;
+  color: var(--body);
+}
+.dev-trigger:hover,
+.dev-trigger:focus-visible {
+  color: var(--accent-ink);
+  background: var(--surface);
+}
+.dev-mode[open] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+  color: #e6ddd5;
+  background: #0b0a0c;
+  font: 15px/1.55 var(--mono);
+  color-scheme: dark;
+  --accent-ink: #ffca8f;
+  animation: none;
+}
+.dev-mode .terminal-rain {
+  clip-path: none;
+  position: fixed;
+  background: radial-gradient(ellipse, #3b2418a6, transparent 68%);
+}
+.dev-mode .terminal-rain canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0.87;
+}
+.dev-mode .console {
+  width: min(850px, 100%);
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 36px);
+  border: 1px solid #95694a;
+  border-radius: 15px;
+  background: #121114ef;
+  box-shadow:
+    0 24px 100px #060406b0,
+    0 0 65px #f4b57713;
+  backdrop-filter: blur(7px);
+}
+.console-bar,
+.console-bar button,
+.console form,
+.shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.console-bar {
+  border-bottom: 1px solid #453329;
+  padding: 12px 24px;
+  font-size: 14px;
+  background: #ffd3ad08;
+  border-radius: 15px 15px 0 0;
+}
+.console svg {
+  width: 18px;
+  height: 18px;
+}
+.console-bar button {
+  margin-left: auto;
+  padding: 8px;
+  font-size: 13px;
+  gap: 6px;
+}
+.console-bar > svg,
+.console b,
+.console i,
+.console a,
+.console label,
+.console button:hover,
+.console dt {
+  color: #f4b577;
+}
+.console-log {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 28px clamp(16px, 4vw, 40px);
+  scrollbar-color: #734d36 transparent;
+  overflow-wrap: anywhere;
+}
+.console small {
+  color: #c4ab99;
+  font-size: 13px;
+}
+.console h2 {
+  font: 700 clamp(20px, 4vw, 37px)/1.25 var(--mono);
+  letter-spacing: -0.055em;
+  margin: 5px 0 24px;
+  color: #fff5e5;
+}
+.console i {
+  font-style: normal;
+}
+.output + .output {
+  margin-top: 20px;
+}
+.console b {
+  display: block;
+  margin-bottom: 10px;
+}
+.console-bar b {
+  display: inline;
+}
+.console-bar em {
+  font-style: normal;
+}
+.console dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 28px;
+  margin: 0;
+}
+.console dd,
+.console ol {
+  margin: 0;
+}
+.console form {
+  border-block: 1px solid #49372c;
+  padding: 8px 24px;
+  background: #080709aa;
+}
+.console form input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  background: none;
+  border: 0;
+  outline: none;
+  caret-color: #f4b577;
+}
+.console form:focus-within {
+  border-color: #ac7d54;
+}
+.console form button,
+.console label {
+  font-size: 20px;
+  padding: 2px 6px;
+}
+.shortcuts {
+  flex-wrap: wrap;
+  padding: 14px 24px;
+  gap: 7px;
+}
+.shortcuts button {
+  padding: 6px 10px;
+  color: #d7c4b4;
+  border: 1px solid #4c3a2b;
+  border-radius: 7px;
+  font-size: 13px;
+}
+.shortcuts button:last-child {
+  margin-left: auto;
+}
+body:has(.dev-mode[open]) .hero .terminal-rain {
+  display: none;
+}
+@media (max-width: 640px) {
+  .dev-mode[open] {
+    padding: 9px;
+    font-size: 13px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .console-bar,
+  .shortcuts,
+  .console form {
+    padding: 8px 12px;
+  }
+  .console-bar,
+  .console-bar button,
+  .shortcuts button {
+    font-size: 12px;
+  }
+  .console-bar em {
+    display: none;
+  }
+  .console-bar span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .console-bar button {
+    flex: none;
+  }
+  .console dl {
+    column-gap: 12px;
+  }
+  .console form input {
+    font-size: 16px;
+  }
+  .console form input::placeholder {
+    font-size: 12px;
+  }
+  .shortcuts button {
+    padding: 5px 7px;
+  }
+  .console-log {
+    padding: 16px;
+  }
+}
+@media (max-height: 460px) {
+  .shortcuts {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .console {
+    animation: boot 0.38s cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+  .console i {
+    animation: blink 0.85s steps(2) 5;
+  }
+}
+@keyframes boot {
+  from {
+    opacity: 0.25;
+    transform: scale(0.95) translateY(14px);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
