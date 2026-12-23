@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { TerminalRain } from './TerminalRain'
 import { ArrowDown, Mail, MapPin } from 'lucide-react'
 import { FaGithub, FaLinkedin, FaJava } from 'react-icons/fa6'
@@ -19,6 +19,45 @@ const technologies = [
   [SiPostgresql, 'PostgreSQL'],
   [SiGit, 'Git'],
 ] as const
+
+function TypewriterName() {
+  const heading = useRef<HTMLHeadingElement>(null)
+  useLayoutEffect(() => {
+    const title = heading.current!
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    if (motion.matches || matchMedia('(forced-colors: active)').matches) return
+    // Keep the complete heading in the layout and accessibility tree throughout.
+    const text = title.firstChild as Text
+    const range = document.createRange()
+    range.setStart(text, 0)
+    let index = 0
+    let timer: number
+    function finish() {
+      window.clearTimeout(timer)
+      title.style.removeProperty('--typed')
+      title.classList.remove('typing')
+      motion.removeEventListener('change', finish)
+    }
+    function type() {
+      if (index === text.length || motion.matches) {
+        finish()
+        return
+      }
+      range.setEnd(text, ++index)
+      title.style.setProperty('--typed', range.getBoundingClientRect().width + 'px')
+      timer = window.setTimeout(type, index === text.length ? 480 : 115)
+    }
+    title.classList.add('typing')
+    timer = window.setTimeout(type, 260)
+    motion.addEventListener('change', finish)
+    return finish
+  }, [])
+  return (
+    <h1 ref={heading} id="name">
+      Stanley Vale
+    </h1>
+  )
+}
 
 function Portrait(props: CodeMode) {
   return (
@@ -69,7 +108,7 @@ export function Hero() {
             <p className="greeting">
               {t('Olá, eu sou', 'Hi, I’m')} <PiHandWaving aria-hidden="true" />
             </p>
-            <h1 id="name">Stanley Vale</h1>
+            <TypewriterName />
             <p className="role">
               {t('Desenvolvedor ', '')}
               <span>

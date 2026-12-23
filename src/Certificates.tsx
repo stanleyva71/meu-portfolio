@@ -95,6 +95,36 @@ function Preview({ start, close }: { start: number; close: () => void }) {
 export function Certificates() {
   const t = useText()
   const [selected, select] = useState<number>()
+  const list = useRef<HTMLUListElement>(null)
+  const [position, setPosition] = useState(0)
+  const [last, setLast] = useState(0)
+  const visible = courses.length - last
+
+  function measure() {
+    const track = list.current
+    if (!track) return
+    const first = track.firstElementChild as HTMLElement | null
+    if (!first) return
+    const gap = parseFloat(getComputedStyle(track).columnGap)
+    const step = first.getBoundingClientRect().width + gap
+    if (!step) return
+    const max = Math.round((track.scrollWidth - track.clientWidth) / step)
+    setLast(max)
+    setPosition(Math.max(0, Math.min(max, Math.round(track.scrollLeft / step))))
+  }
+  useLayoutEffect(() => {
+    const observer = new ResizeObserver(measure)
+    if (list.current) observer.observe(list.current)
+    return () => observer.disconnect()
+  }, [])
+
+  function go(index: number) {
+    const track = list.current!
+    const target = track.children[(index + last + 1) % (last + 1)] as HTMLElement
+    track.scrollTo({ left: target.offsetLeft })
+  }
+  if (!courses.length) return null
+
   return (
     <section id="certificados" aria-labelledby="certificates-title">
       <div className="wrap block">
@@ -104,7 +134,31 @@ export function Certificates() {
             <span>.</span>
           </h2>
         </div>
-        <ul className="certificate-list">
+        <ul
+          className="certificate-list"
+          id="course-track"
+          ref={list}
+          onScroll={measure}
+          aria-label={t('Galeria de certificados', 'Certificate gallery')}
+          onKeyDown={(event) => {
+            if (event.altKey || event.ctrlKey || event.metaKey) return
+            const button = (event.target as HTMLElement).closest('li')
+            if (!button) return
+            const index = Array.from(event.currentTarget.children).indexOf(button)
+            const targets: Record<string, number> = {
+              ArrowRight: index + 1,
+              ArrowLeft: index - 1,
+              Home: 0,
+              End: courses.length - 1,
+            }
+            if (!Object.hasOwn(targets, event.key)) return
+            event.preventDefault()
+            const next = (targets[event.key] + courses.length) % courses.length
+            event.currentTarget.children[next].querySelector('button')?.focus({ preventScroll: true })
+            if (next < position) go(next)
+            else if (next >= position + visible) go(next - visible + 1)
+          }}
+        >
           {courses.map((course, index) => (
             <li key={course.image}>
               <button aria-haspopup="dialog" onClick={() => select(index)}>
@@ -121,6 +175,28 @@ export function Certificates() {
             </li>
           ))}
         </ul>
+        {last > 0 && (
+          <div className="course-controls">
+            <button
+              aria-label={t('Voltar na galeria', 'Scroll back')}
+              aria-controls="course-track"
+              onClick={() => go(position - 1)}
+            >
+              <ArrowLeft />
+            </button>
+            <span aria-live="polite" aria-atomic="true">
+              {position + 1}
+              {visible > 1 ? '–' + (position + visible) : ''} / {courses.length}
+            </span>
+            <button
+              aria-label={t('Avançar na galeria', 'Scroll forward')}
+              aria-controls="course-track"
+              onClick={() => go(position + 1)}
+            >
+              <ArrowRight />
+            </button>
+          </div>
+        )}
         {selected !== undefined && <Preview start={selected} close={() => select(undefined)} />}
       </div>
     </section>

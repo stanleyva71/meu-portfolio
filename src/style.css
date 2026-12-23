@@ -136,8 +136,6 @@ nav,
 .tech-strip ul,
 .tech-strip li,
 .channels a,
-footer,
-footer a,
 .text-link {
   display: flex;
   align-items: center;
@@ -419,7 +417,6 @@ h1 {
 .socials a:hover,
 nav a:hover,
 .channels a:hover,
-footer a:hover,
 .text-link:hover {
   color: var(--accent-ink);
 }
@@ -799,12 +796,6 @@ button:disabled {
   opacity: 0.75;
   cursor: progress;
 }
-footer {
-  padding-block: 30px;
-  justify-content: space-between;
-  font-size: 14px;
-}
-footer a,
 .text-link {
   font-weight: 650;
   gap: 8px;
@@ -1044,9 +1035,6 @@ footer a,
   .actions {
     gap: 9px;
   }
-  footer {
-    font-size: 13px;
-  }
 }
 @media (max-width: 480px) {
   .bar .btn.cv {
@@ -1161,4 +1149,10 @@ footer a,
   .email-line {
     font-size: 14px;
   }
+}
+
+#contato :is(input, textarea)::placeholder {
+  color: color-mix(in srgb, var(--body) 82%, var(--surface));
+  font-weight: 400;
+  opacity: 1;
 }

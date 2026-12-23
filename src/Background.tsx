@@ -1,5 +1,6 @@
 import { Decode } from './Decode'
 import { BriefcaseBusiness, GraduationCap, FileText } from 'lucide-react'
+import { PiBrain } from 'react-icons/pi'
 import { FaJava } from 'react-icons/fa6'
 import {
   SiReact,
@@ -14,11 +15,10 @@ import {
   SiSpringboot,
   SiPrisma,
   SiPython,
-  SiGooglegemini,
+  SiTrello,
   SiOllama,
   SiDocker,
   SiGit,
-  SiRedis,
   SiGithub,
 } from 'react-icons/si'
 import { courses } from './Certificates'
@@ -27,50 +27,50 @@ import { useText } from './i18n'
 import { LightWave, SkillRow } from './SectionEffects'
 import { trackPointer, clearPointer } from './effects'
 
-const skills = [
-  [
-    ['Front-end', 'Front end'],
-    [
-      [SiReact, 'React', '#5eddfa'],
-      [SiTypescript, 'TypeScript', '#52a8ff'],
-      [SiJavascript, 'JavaScript', '#f7dd55'],
-      [SiHtml5, 'HTML', '#ff724d'],
-      [SiCss, 'CSS', '#b098ee'],
-      [SiTailwindcss, 'Tailwind', '#42c8de'],
-    ],
-  ],
-  [
-    ['Back-end', 'Back end'],
-    [
-      [FaJava, 'Java', '#ff9359'],
-      [SiSpringboot, 'Spring Boot', '#93c953'],
-      [SiNodedotjs, 'Node.js', '#8ccc79'],
-      [SiExpress, 'Express'],
-      [SiPython, 'Python', '#eec668'],
-    ],
-  ],
-  [
-    ['Dados', 'Data'],
-    [
-      [SiPostgresql, 'PostgreSQL', '#78bce3'],
-      [SiPrisma, 'Prisma'],
-      [SiRedis, 'Redis', '#ff6956'],
-    ],
-  ],
-  [
-    ['IA e ferramentas', 'AI and tools'],
-    [
-      [SiGooglegemini, 'Gemini', '#9fa6fc'],
-      [SiOllama, 'Ollama'],
-      [SiDocker, 'Docker', '#479ff9'],
-      [SiGit, 'Git', '#ff6b51'],
-      [SiGithub, 'GitHub'],
-    ],
-  ],
-] as const
-
 export function Background() {
   const t = useText()
+  const skills = [
+    [
+      ['Front-end', 'Front end'],
+      [
+        [SiReact, 'React', '#5eddfa'],
+        [SiTypescript, 'TypeScript', '#52a8ff'],
+        [SiJavascript, 'JavaScript', '#f7dd55'],
+        [SiHtml5, 'HTML', '#ff724d'],
+        [SiCss, 'CSS', '#b098ee'],
+        [SiTailwindcss, 'Tailwind', '#42c8de'],
+      ],
+    ],
+    [
+      ['Back-end', 'Back end'],
+      [
+        [FaJava, 'Java', '#ff9359'],
+        [SiSpringboot, 'Spring Boot', '#93c953'],
+        [SiNodedotjs, 'Node.js', '#8ccc79'],
+        [SiExpress, 'Express'],
+        [SiPython, 'Python', '#eec668'],
+      ],
+    ],
+    [
+      ['Dados', 'Data'],
+      [
+        [SiPostgresql, 'PostgreSQL', '#78bce3'],
+        [SiPrisma, 'Prisma'],
+      ],
+    ],
+    [
+      ['IA e ferramentas', 'AI and tools'],
+      [
+        [PiBrain, t('IA', 'AI'), '#b4a2ff'],
+        [SiOllama, 'Ollama'],
+        [SiDocker, 'Docker', '#479ff9'],
+        [SiGit, 'Git', '#ff6b51'],
+        [SiGithub, 'GitHub'],
+        [SiTrello, 'Trello', '#53a6ff'],
+      ],
+    ],
+  ] as const
+
   const history = [
     [
       BriefcaseBusiness,
@@ -193,7 +193,7 @@ export function Background() {
           <summary>{t('Cursos e idiomas', 'Courses and languages')}</summary>
           <ul>
             {courses.map((course) => (
-              <li key={course.school}>
+              <li key={course.image}>
                 <strong>{course.school}</strong>
                 {t(...course.title)}
               </li>

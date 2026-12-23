@@ -6,7 +6,7 @@
 
 Sou estudante de Gestão da Tecnologia da Informação na Fatec Barueri e técnico em Informática pela FIEB. Reuni aqui seis projetos de desenvolvimento web, Java, IA e automação. Cada projeto apresenta o problema, as escolhas técnicas e, quando disponível, o código ou a aplicação.
 
-[Modo código](docs/modo-codigo.jpg) · [Prévia no celular](docs/celular.jpg) · [Projetos no celular](docs/projetos-celular.jpg) · [Grade de projetos](docs/projetos.jpg) · [Certificados](docs/certificados.jpg) · [Detalhes de um projeto](docs/projeto.jpg)
+[Modo código](docs/modo-codigo.jpg) · [Prévia no celular](docs/celular.jpg) · [Projetos no celular](docs/projetos-celular.jpg) · [Grade de projetos](docs/projetos.jpg) · [Certificados](docs/certificados.jpg) · [Carrossel no celular](docs/carrossel.jpg) · [Rodapé](docs/rodape.jpg) · [Detalhes de um projeto](docs/projeto.jpg)
 
 ## Modo desenvolvedor
 
@@ -23,6 +23,8 @@ O painel abaixo de Habilidades consulta a API REST pública do GitHub quando se 
 - A lista de commits aponta para as alterações e a de projetos segue a data do último envio. Se a API estiver indisponível, o painel identifica a cópia salva com sua data. Sem cache, exibe o levantamento público de 22/12/2026, ordenado pelo último commit encontrado em cada repositório.
 
 ## Efeitos visuais
+
+- O nome Stanley Vale aparece letra por letra ao abrir a página. A animação preserva o espaço do título e respeita a preferência por movimento reduzido.
 
 - Os títulos revelam o texto na entrada da seção. Os botões principais acompanham o mouse e a capa do projeto se expande ao abrir os detalhes. A preferência por movimento reduzido desativa esses efeitos.
 
@@ -48,6 +50,10 @@ As três simulações usam dados fictícios no navegador. Você pode reiniciá-l
 ## Certificados
 
 A seção mostra os cursos já listados em **Sobre mim**. As imagens são modelos em PNG identificados como exemplos. Clique em um cartão para ampliar a imagem, use as setas para navegar e pressione Escape para fechar.
+
+O carrossel mostra até três cartões no computador, dois no tablet e um no celular. Quando há mais certificados do que espaço, aparecem setas e um contador. Use o toque, as setas do teclado ou Home e End.
+
+Para adicionar um certificado, salve a imagem em [src/images](src/images), importe o arquivo no início de [src/Certificates.tsx](src/Certificates.tsx) e inclua um item em `courses` com a instituição, os títulos em português e inglês, a imagem e o campo `example`. A lista de cursos em Sobre mim usa os mesmos dados.
 
 Para incluir o documento real, substitua o PNG correspondente em [src/images](src/images) e altere `example` para `false` somente naquele curso em [src/Certificates.tsx](src/Certificates.tsx). Confira os dados pessoais visíveis antes de publicar.
 
@@ -86,6 +92,7 @@ O endereço local aparece no terminal. Para verificar a tipagem e compilar a ver
 | [src/ProjectDemo.tsx](src/ProjectDemo.tsx) e [src/demos.css](src/demos.css) | Simulações locais e estilos da galeria |
 | [src/Projects.tsx](src/Projects.tsx) | Galeria, filtros e detalhes |
 | [src/translations.ts](src/translations.ts) | Descrições dos projetos em inglês |
+| [src/Footer.tsx](src/Footer.tsx) | Rodapé, redes, currículo e acesso ao terminal |
 | [src/Contact.tsx](src/Contact.tsx) | Formulário e integração com EmailJS |
 | [src/public/assets/CV-STANLEY.pdf](src/public/assets/CV-STANLEY.pdf) | Currículo |
 | [src/style.css](src/style.css) e [src/projects.css](src/projects.css) | Temas, responsividade e estilos dos projetos |

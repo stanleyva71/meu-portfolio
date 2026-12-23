@@ -2,7 +2,7 @@ import { Decode } from './Decode'
 import { useState, useEffect, type FormEvent } from 'react'
 import { Mail, Phone, Send, Copy, Check } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa6'
-import { github, linkedin, email } from './profile'
+import { github, linkedin, email, phone } from './profile'
 
 import { useText } from './i18n'
 
@@ -83,7 +83,7 @@ export function Contact() {
           </p>
           <div className="channels">
             <EmailAddress />
-            <a href="tel:+5511978362511">
+            <a href={'tel:' + phone}>
               <Phone />
               (11) 97836-2511
             </a>
@@ -108,6 +108,7 @@ export function Contact() {
             <input
               required
               name="name"
+              placeholder={t('Seu nome completo', 'Your full name')}
               autoComplete="name"
               maxLength={100}
               pattern=".*\S.*"
@@ -120,6 +121,7 @@ export function Contact() {
               required
               type="email"
               name="email"
+              placeholder={t('voce@exemplo.com', 'you@example.com')}
               autoComplete="email"
               maxLength={254}
               readOnly={busy}
@@ -130,6 +132,10 @@ export function Contact() {
             <textarea
               required
               name="message"
+              placeholder={t(
+                'Conte um pouco sobre sua ideia ou oportunidade…',
+                'Tell me about your idea or opportunity…',
+              )}
               rows={4}
               maxLength={3000}
               readOnly={busy}

@@ -5,6 +5,7 @@ import password from './images/password.png'
 
 export const github = 'https://github.com/stanleyva71'
 export const linkedin = 'https://www.linkedin.com/in/stanleyvale/'
+export const phone = '+5511978362511'
 export const email = 'stanleyva71@gmail.com'
 export const resume = import.meta.env.BASE_URL + 'assets/CV-STANLEY.pdf'
 

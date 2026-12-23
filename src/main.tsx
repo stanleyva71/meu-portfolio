@@ -2,13 +2,13 @@ import { StrictMode, useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { revealTheme, useScrollEffects, useMagnets } from './effects'
 import { createRoot } from 'react-dom/client'
-import { ArrowUp, Menu, Moon, Sun, X, Download } from 'lucide-react'
+import { Menu, Moon, Sun, X, Download } from 'lucide-react'
 import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/space-grotesk'
 import './style.css'
 import { resume } from './profile'
 import { Hero } from './Hero'
-import { DeveloperMode } from './DeveloperMode'
+import { Footer } from './Footer'
 import { GitHubActivity } from './GitHubActivity'
 import { Projects } from './Projects'
 import { Certificates } from './Certificates'
@@ -166,13 +166,7 @@ function App() {
         <Certificates />
         <Contact />
       </main>
-      <footer className="wrap">
-        <span>© {new Date().getFullYear()} Stanley Vale</span>
-        <DeveloperMode />
-        <a href="#home">
-          {en ? 'Back to top' : 'Voltar ao topo'} <ArrowUp />
-        </a>
-      </footer>
+      <Footer />
     </LanguageContext.Provider>
   )
 }

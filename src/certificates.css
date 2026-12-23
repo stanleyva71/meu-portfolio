@@ -1,6 +1,15 @@
 .certificate-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  --visible: 3;
+  position: relative;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% + 16px) / var(--visible) - 16px);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 8px 0;
+  margin-block: -8px;
   gap: 16px;
 }
 .certificate-list button {
@@ -81,11 +90,56 @@
 }
 @media (max-width: 1060px) {
   .certificate-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --visible: 2;
   }
 }
 @media (max-width: 740px) {
   .certificate-list {
-    grid-template-columns: 1fr;
+    --visible: 1;
+  }
+}
+
+.certificate-list li {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.certificate-list button:focus-visible {
+  outline-offset: -4px;
+}
+.course-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.course-controls {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  align-items: center;
+  margin-top: 22px;
+}
+.course-controls span {
+  font: 14px var(--mono);
+  color: var(--body);
+}
+.course-controls button {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  background: var(--surface);
+  color: var(--accent-ink);
+  border: 1px solid var(--outline);
+  border-radius: 10px;
+}
+.course-controls button:hover {
+  background: var(--accent);
+  color: #231a12;
+}
+.course-controls svg {
+  width: 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .certificate-list {
+    scroll-behavior: smooth;
   }
 }
