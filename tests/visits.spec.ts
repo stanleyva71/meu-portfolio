@@ -7,7 +7,7 @@ const script = ts.transpile(readFileSync('src/visits.ts', 'utf8'), {
   module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022,
 })
 
-function simulate(code = '', search = '?origem=vaga&nome=privado', doNotTrack = '0') {
+function simulate(code?: string, search = '?origem=vaga&nome=privado', doNotTrack = '0') {
   const hits: URL[] = []
   let click = (_event: unknown) => {}
   class Element {
@@ -16,7 +16,7 @@ function simulate(code = '', search = '?origem=vaga&nome=privado', doNotTrack = 
     closest() { return this }
     hasAttribute() { return this.download }
   }
-  const api = {} as { startVisits: (code: string) => void }
+  const api = {} as { startVisits: (code?: string) => void }
   runInNewContext(script, {
     exports: api, Element, URLSearchParams,
     location: { hostname: 'stanleyva71.github.io', pathname: '/meu-portfolio/', search },
@@ -33,12 +33,14 @@ function simulate(code = '', search = '?origem=vaga&nome=privado', doNotTrack = 
 }
 
 test('não coleta sem configuração ou com Do Not Track', () => {
-  expect(simulate()).toEqual([])
+  expect(simulate('')).toEqual([])
   expect(simulate('teste', '', '1')).toEqual([])
 })
 
 test('conta o canal e os cliques sem repassar parâmetros livres', () => {
-  const hits = simulate('teste')
+  const hits = simulate()
+  expect(hits.map(url => url.origin + url.pathname)).toEqual(Array(3).fill('https://stanleyvale.goatcounter.com/count'))
+  expect(hits.map(url => url.searchParams.get('e'))).toEqual(['0', '1', '1'])
   expect(hits.map(url => url.searchParams.get('p'))).toEqual([
     '/meu-portfolio/vaga', 'abrir-cv-vaga', 'baixar-cv-vaga',
   ])

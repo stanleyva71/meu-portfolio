@@ -1,5 +1,4 @@
-// Public site code only. Keep empty until the owner configures GoatCounter.
-const siteCode = ''
+const siteCode = 'stanleyvale'
 
 export function startVisits(code = siteCode) {
   if (!/^[a-z0-9][a-z0-9-]*$/.test(code) || location.hostname !== 'stanleyva71.github.io'
@@ -16,7 +15,7 @@ export function startVisits(code = siteCode) {
       rnd: String(Math.random()),
     })
     void fetch('https://' + code + '.goatcounter.com/count?' + query, {
-      mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
+      mode: 'no-cors', credentials: 'omit', referrerPolicy: 'origin', keepalive: true,
     }).catch(() => {}) // Blocking analytics must never interfere with navigation.
   }
 
