@@ -1,3 +1,4 @@
+import { startVisits } from './visits'
 import { StrictMode, useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { revealTheme, useScrollEffects, useMagnets } from './effects'
@@ -176,3 +177,5 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 )
+
+startVisits()
