@@ -6,56 +6,56 @@ export const englishProjects: Record<string, ProjectCopy> = {
   estoque: {
     name: 'Inventory Manager',
     kind: 'Full-stack application',
-    summary: 'A dashboard for tracking incoming stock, outgoing items and low inventory.',
+    summary: 'See what came in, what went out and which items are running low.',
     context:
-      'What needs restocking? I built this system so a shop manager can answer that question without checking every product.',
+      'I wanted to open the dashboard and know what to reorder without going through the entire catalog.',
     solution:
-      'The API records stock movements and calculates metrics from PostgreSQL. The dashboard flags low stock, and users can ask questions in plain language through Gemini. Access depends on each user’s role.',
+      'I built a dashboard that flags items running low. The API logs each change in PostgreSQL and calculates the balance. You can also ask Gemini how many units are left. What you can see depends on your role.',
   },
   jarvis: {
     name: 'JARVIS',
     kind: 'Voice assistant',
     summary:
-      'My adaptation of a desktop voice assistant with a Portuguese interface and computer controls.',
+      'A voice assistant that shows me what it’s doing as we talk.',
     context:
-      'I wanted to see how an assistant could show what it was doing while speaking to me. I started from MARK LVI by FatihMakes.',
+      'When I give a voice command, I want to know if the assistant heard me and what it’s doing next. I started adapting MARK LVI by FatihMakes to see that on my desktop.',
     solution:
-      'My work focuses on the Portuguese translation, the PyQt6 dashboard and the visual representation of the assistant. The project connects voice commands to desktop actions and supports providers such as Gemini and Ollama.',
+      'I translated the interface into Portuguese and worked on the PyQt6 dashboard. I can follow the actions JARVIS takes as we talk and try the same command with Gemini or Ollama.',
   },
   pavplas: {
     name: 'PavPlas',
     kind: 'Team capstone project',
-    summary: 'An industrial catalog with search, a quotation cart and an admin area.',
+    summary: 'Pick items from the PavPlas catalog and request a single quote for the whole list.',
     context:
-      'A static catalog requires a website edit each time a product changes. Our team set out to simplify catalog maintenance and organize quote requests.',
+      'Updating a product meant editing the website itself. For our final project, my classmates and I wanted the PavPlas team to be able to manage the catalog and track quote requests themselves.',
     solution:
-      'I worked on the customer journey with my team. Visitors filter products, collect items in a cart and request a quote. An API connects the React interface to PostgreSQL, and staff manage products in an authenticated area.',
+      'I helped build the customer side. Shoppers filter products, choose quantities and review the list before sending it. Staff receive the request in the admin area. An API connects our React screens to PostgreSQL.',
   },
   motherboard: {
     name: 'Motherboard',
     kind: 'Front end · Team project',
-    summary: 'A hardware store with price and category filters, favorites and simulated checkout.',
+    summary: 'A computer store where you can pick parts and try the checkout.',
     context:
-      'At technical school we built an online computer shop, following shoppers from their first product search through checkout.',
+      'My classmates and I built this store at FIEB. Imagine looking for a graphics card on a tight budget. How do you narrow down the options?',
     solution:
-      'We grouped items into categories and created registration, favorites and cart screens. The checkout simulates Pix, bank slips and card payments without moving any money.',
+      'I helped build the category and price filters, the cart and the payment screens. You can save a part for later and simulate a payment by Pix, card or bank slip.',
   },
   password: {
     name: 'Password Game',
     kind: 'Desktop application',
-    summary: 'A Java game that adds new requirements as you try to create a valid password.',
+    summary: 'Every time you get the password right, the game adds another rule.',
     context:
-      'I used this puzzle to practice object-oriented programming and string manipulation. Each new rule must be met without breaking any previous ones.',
+      'I wanted to practice object-oriented programming in Java by making a game. The fun part is that one letter can solve the newest rule and undo an earlier one.',
     solution:
-      'Every edit triggers a check against all active rules. The Swing interface highlights satisfied requirements and shows what the player still needs to change.',
+      'I made the game check every active rule on each keystroke. The Swing interface shows which ones still hold and what you need to change.',
   },
   ofertas: {
     name: 'WhatsApp Offers',
     kind: 'Sales automation',
-    summary: 'Scheduled promotions that automatically stop when a product is unavailable.',
+    summary: 'If an item sells out, the scheduled offer stays out of the group chat.',
     context:
-      'Manually posting offers means repeating the same work throughout the day. If a product sells out, someone needs to remember to stop promoting it.',
+      'The last item can sell between scheduling an offer and sending it. I wanted to spare shoppers the frustration of finding that out at checkout.',
     solution:
-      'The n8n workflow checks product availability before combining an image, price and description. The Evolution API delivers the message to configured groups. The services run in Docker containers.',
+      'I built an n8n workflow that checks stock just before sending. If the item is available, it puts together the photo, price and description and sends the offer through Evolution API. Otherwise it stops there. I run the services in Docker.',
   },
 }

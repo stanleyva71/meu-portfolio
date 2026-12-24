@@ -141,7 +141,7 @@ function Offers() {
       </button>
       <div className="message-preview" aria-live="polite">
         {!ran ? (
-          t('Teste o fluxo com e sem estoque.', 'Try with and without stock.')
+          t('Tente enviar a oferta com e sem estoque.', 'Try sending the offer with and without stock.')
         ) : available ? (
           <>
             <CircleCheck />
@@ -150,7 +150,7 @@ function Offers() {
         ) : (
           <>
             <CirclePause />
-            {t('Envio bloqueado por falta de estoque.', 'Out of stock. Delivery blocked.')}
+            {t('Envio bloqueado. O mouse esgotou.', 'Delivery blocked. The mouse is sold out.')}
           </>
         )}
       </div>

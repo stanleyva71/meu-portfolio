@@ -104,9 +104,8 @@ O endereço local aparece no terminal. Para verificar a tipagem e compilar a ver
 | --- | --- |
 | [src/DeveloperMode.tsx](src/DeveloperMode.tsx) | Terminal, comandos e atalho |
 | [src/GitHubActivity.tsx](src/GitHubActivity.tsx) e [src/activity.ts](src/activity.ts) | Mapa, consultas públicas e cache |
-| [src/Decode.tsx](src/Decode.tsx) | Animação dos títulos |
 | [src/profile.ts](src/profile.ts) | Projetos, tecnologias, categorias e links |
-| [src/CodePortrait.tsx](src/CodePortrait.tsx) | Retrato em caracteres e órbitas |
+| [src/CodePortrait.tsx](src/CodePortrait.tsx) | Retrato em caracteres |
 | [src/effects.ts](src/effects.ts) e [src/motion.css](src/motion.css) | Interações, transição de tema e movimento |
 | [src/Hero.tsx](src/Hero.tsx) | Apresentação, retrato e tecnologias |
 | [src/main.tsx](src/main.tsx) | Navegação, tema e idioma |

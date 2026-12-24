@@ -110,8 +110,8 @@ function ConsoleView({ close }: { close: () => void }) {
         )
       case 'stack':
         return t(
-          'Interface em React e TypeScript. Animações com Canvas 2D, SVG e Web Animations. Dados públicos via API REST do GitHub. Build pelo Vite.',
-          'React and TypeScript UI. Canvas 2D, SVG and Web Animations. Public GitHub REST API data. Built with Vite.',
+          'Fiz o site com React, TypeScript e Vite. Usei Canvas 2D, SVG e Web Animations nos efeitos e a API REST do GitHub para mostrar minha atividade.',
+          'I built this site with React, TypeScript and Vite. I used Canvas 2D, SVG and Web Animations for the effects and the GitHub REST API for my activity feed.',
         )
       case 'projects':
         return (
@@ -131,11 +131,11 @@ function ConsoleView({ close }: { close: () => void }) {
         )
       case 'help':
         return t(
-          'stack · tecnologias | status · ambiente | projects · projetos | github · código-fonte | clear · limpar | exit · sair',
-          'stack · technologies | status · environment | projects · list | github · source | clear · reset | exit · leave',
+          'Para ver as tecnologias, digite stack. Use status para ver o ambiente, projects para listar projetos, github para abrir o código, clear para limpar e exit para sair.',
+          'Type stack to see what I used, status for the current setup, projects to list my work, github for the source code, clear to start over or exit to leave.',
         )
       default:
-        return t('Comando desconhecido. Digite help.', 'Unknown command. Type help.')
+        return t('Não reconheci esse comando. Digite help para ver as opções.', 'I don’t know that command. Type help to see your options.')
     }
   }
   return (

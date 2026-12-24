@@ -1,4 +1,3 @@
-import { Decode } from './Decode'
 import { useState, useEffect, type FormEvent } from 'react'
 import { Mail, Phone, Send, Copy, Check } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa6'
@@ -72,13 +71,13 @@ export function Contact() {
       <div className="wrap block split">
         <div>
           <h2 id="contact-title">
-            <Decode>{t('Vamos conversar', 'Let’s talk')}</Decode>
+            {t('Vamos conversar', 'Let’s talk')}
             <span>?</span>
           </h2>
           <p>
             {t(
-              'Busco uma oportunidade de estágio em desenvolvimento de software. Se você tem uma vaga ou quer saber mais sobre um projeto, fale comigo.',
-              'I’m looking for a software development internship. Get in touch if you have an opening or would like to know more about a project.',
+              'Estou procurando um estágio em desenvolvimento. Tem uma vaga em mente ou ficou com alguma dúvida sobre um projeto? Pode me escrever por aqui.',
+              'I’m looking for a software development internship. Have an opening in mind or a question about a project? I’d love to hear from you.',
             )}
           </p>
           <div className="channels">
@@ -133,8 +132,8 @@ export function Contact() {
               required
               name="message"
               placeholder={t(
-                'Conte um pouco sobre sua ideia ou oportunidade…',
-                'Tell me about your idea or opportunity…',
+                'Conte um pouco sobre a vaga ou deixe sua pergunta…',
+                'Tell me about the role or ask me a question…',
               )}
               rows={4}
               maxLength={3000}
@@ -152,14 +151,14 @@ export function Contact() {
           <div role="status">
             {status === 'sent' &&
               t(
-                'Mensagem enviada. Obrigado pelo contato!',
-                'Message sent. Thanks for getting in touch!',
+                'Mensagem enviada. Obrigado por me escrever!',
+                'Message sent. Thanks for writing!',
               )}
             {status === 'error' && (
               <>
                 {t(
-                  'Não foi possível enviar. Tente novamente ou escreva para',
-                  'Message could not be sent. Please try again or write to',
+                  'Não foi possível enviar sua mensagem. Você também pode me escrever em',
+                  'Your message didn’t go through. You can also reach me at',
                 )}{' '}
                 <a href={'mailto:' + email}>{email}</a>.
               </>

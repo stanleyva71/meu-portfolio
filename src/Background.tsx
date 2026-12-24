@@ -1,4 +1,3 @@
-import { Decode } from './Decode'
 import { BriefcaseBusiness, GraduationCap, FileText } from 'lucide-react'
 import { PiBrain } from 'react-icons/pi'
 import { FaJava } from 'react-icons/fa6'
@@ -81,8 +80,8 @@ export function Background() {
           'PavPlas',
           t('Analista de e-commerce · Freelance', 'E-commerce analyst · Freelance'),
           t(
-            'Cuido do catálogo e dos anúncios da loja virtual. A operação passou de 100 vendas em menos de um ano.',
-            'I manage listings and product information for an online store that reached over 100 sales in under a year.',
+            'Cadastro produtos e mantenho os anúncios da loja em dia. Em menos de um ano, passamos de 100 vendas.',
+            'I add products to our online store and keep listings up to date. We made over 100 sales in under a year.',
           ),
         ],
         [
@@ -90,8 +89,8 @@ export function Background() {
           'TRE de São Paulo',
           t('Estágio administrativo', 'Administrative internship'),
           t(
-            'Atendi eleitores e conferi dados cadastrais e biométricos nos sistemas internos do tribunal.',
-            'I assisted voters and verified registration and biometric data in the electoral court’s internal systems.',
+            'Atendia os eleitores e conferia os dados de cada pessoa, inclusive a biometria, nos sistemas do tribunal.',
+            'I helped voters at the front desk and checked their registration and biometric records in the court’s systems.',
           ),
         ],
       ],
@@ -105,8 +104,8 @@ export function Background() {
           'Fatec Barueri',
           t('Gestão da Tecnologia da Informação', 'Information Technology Management'),
           t(
-            'Curso superior em andamento. No TCC em equipe, desenvolvo um sistema de catálogo e orçamentos para a PavPlas.',
-            'Undergraduate program in progress. For our capstone, my team is building a catalog and quotation system for PavPlas.',
+            'No meu TCC, trabalho com colegas da Fatec em um site para os clientes da PavPlas consultarem produtos e pedirem orçamentos.',
+            'For my final project, my classmates and I are building a site where PavPlas customers can browse products and request quotes.',
           ),
         ],
         [
@@ -114,8 +113,8 @@ export function Background() {
           'FIEB',
           t('Técnico em Informática', 'Technical diploma in IT'),
           t(
-            'Estudei lógica e programação e participei da criação da Motherboard, uma loja virtual de informática.',
-            'I studied programming fundamentals and helped build Motherboard, an online computer hardware store.',
+            'Foi onde aprendi lógica de programação e ajudei a montar uma loja virtual de informática, a Motherboard.',
+            'This is where I learned the basics of programming and helped build Motherboard, an online computer store.',
           ),
         ],
       ],
@@ -126,7 +125,7 @@ export function Background() {
       <section id="sobre-mim" className="block wrap" aria-labelledby="about-title">
         <div className="section-title">
           <h2 id="about-title">
-            <Decode>{t('Sobre mim', 'About me')}</Decode>
+            {t('Sobre mim', 'About me')}
             <span>.</span>
           </h2>
           <LightWave />
@@ -135,24 +134,24 @@ export function Background() {
           <div>
             <p>
               {t(
-                'Sou de Barueri, SP. No curso técnico da FIEB, ajudei a criar a Motherboard, uma loja virtual de informática. Na PavPlas, passei a trabalhar com o cadastro de produtos e as vendas online.',
-                'I’m from Barueri, Brazil. At FIEB I helped build Motherboard, a computer hardware store. I later worked on product listings and online sales at PavPlas.',
+                'Sou de Barueri, em São Paulo. No técnico da FIEB, eu e meus colegas montamos uma loja virtual de informática. Mais tarde, na PavPlas, passei a cuidar dos anúncios da loja e a acompanhar as vendas.',
+                'I’m from Barueri, Brazil. At FIEB, my classmates and I built an online computer store. Later, at PavPlas, I got to see the other side of e-commerce by managing product listings.',
               )}
             </p>
           </div>
           <div>
             <p>
               {t(
-                'Como saber o que precisa de reposição? Como evitar o anúncio de um produto esgotado? Explorei essas questões no Controle de Estoque e na automação de ofertas no WhatsApp.',
-                'What needs restocking? How can I stop an ad when an item sells out? I explored those questions in Inventory Manager and WhatsApp Offers.',
+                'Uma dúvida do trabalho virou projeto. Se eu agendar uma oferta e alguém comprar a última unidade antes do envio, o que acontece? Criei uma automação que confere o estoque antes de mandar a mensagem no WhatsApp.',
+                'One question from work turned into a project. What if I schedule an offer and someone buys the last item before the message goes out? I built a workflow that checks stock just before sending the WhatsApp message.',
               )}
             </p>
           </div>
           <div>
             <p>
               {t(
-                'Hoje estudo Gestão da TI na Fatec, aprofundo meus conhecimentos em Java e desenvolvo aplicações com React e TypeScript. Nas horas livres, exploro IA com Python no JARVIS.',
-                'I study IT Management at Fatec, practice Java and build apps with React and TypeScript. In my spare time, I explore AI with Python through JARVIS.',
+                'Hoje estudo Gestão da TI na Fatec Barueri e estou aprendendo mais sobre Java. Nas horas livres, mexo no JARVIS, um assistente de voz que estou adaptando em Python.',
+                'I’m studying IT Management at Fatec Barueri and getting more practice with Java. In my spare time, I tinker with JARVIS, a voice assistant I’m adapting in Python.',
               )}
             </p>
           </div>
@@ -204,7 +203,7 @@ export function Background() {
       <section id="habilidades" className="wrap block" aria-labelledby="skills-title">
         <div className="section-title">
           <h2 id="skills-title">
-            <Decode>{t('Habilidades', 'Skills')}</Decode>
+            {t('Habilidades', 'Skills')}
             <span>.</span>
           </h2>
           <LightWave />

@@ -1,4 +1,3 @@
-import { Decode } from './Decode'
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   ArrowUpRight,
@@ -393,7 +392,7 @@ export function Projects() {
       <div className="wrap block">
         <div className="section-title">
           <h2 id="projects-title">
-            <Decode>{t('Projetos', 'Projects')}</Decode>
+            {t('Projetos', 'Projects')}
             <span>.</span>
           </h2>
         </div>

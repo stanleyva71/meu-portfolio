@@ -5,7 +5,7 @@ import { FaGithub, FaLinkedin, FaJava } from 'react-icons/fa6'
 import { PiHandWaving } from 'react-icons/pi'
 import { SiReact, SiTypescript, SiNodedotjs, SiPostgresql, SiPython, SiGit } from 'react-icons/si'
 import { github, linkedin, email } from './profile'
-import { CodePortrait, Orbit, type CodeMode } from './CodePortrait'
+import { CodePortrait, type CodeMode } from './CodePortrait'
 import { trackPointer, clearPointer } from './effects'
 import './motion.css'
 import { useText } from './i18n'
@@ -63,7 +63,6 @@ function Portrait(props: CodeMode) {
   return (
     <div className="portrait">
       <div className="halftone" />
-      <Orbit />
       <svg
         className="sketch"
         viewBox="0 0 540 510"
@@ -75,17 +74,11 @@ function Portrait(props: CodeMode) {
         <g strokeWidth="4.5">
           <path d="m72 111-16 11 16 10m31-21 16 11-16 10m-8-31-14 40" />
         </g>
-        <path
-          fill="#302422"
-          stroke="none"
-          d="M447 54Q450 88 480 90Q449 96 447 128Q441 97 412 91Q443 88 447 54M486 109Q488 123 502 125Q488 128 486 142Q484 128 470 125Q484 126 486 109"
-        />
         <g strokeWidth="4" transform="translate(35 6)">
           <path d="M37 275l30 11m-8-46 23 23m-51 48 31-2" />
         </g>
       </svg>
       <CodePortrait {...props} />
-      <Orbit front />
     </div>
   )
 }
@@ -128,8 +121,8 @@ export function Hero() {
             </p>
             <p className="lead">
               {t(
-                'Estudo Gestão da TI na Fatec Barueri e busco estágio em desenvolvimento. Crio aplicações web com React e TypeScript e automações com Python.',
-                'I study IT Management at Fatec Barueri and I’m looking for a software internship. I build web apps with React and TypeScript and automate tasks with Python.',
+                'Estudo Gestão da TI na Fatec Barueri e procuro um estágio em desenvolvimento. Gosto de criar sites com React e automatizar tarefas com Python.',
+                'I study IT Management at Fatec Barueri and I’m looking for a software development internship. I enjoy building sites with React and automating tasks with Python.',
               )}
             </p>
             <div className="actions">

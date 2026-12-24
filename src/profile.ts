@@ -34,11 +34,11 @@ export const projects: Project[] = [
     name: 'Controle de Estoque',
     category: 'Web',
     kind: 'Aplicação full stack',
-    summary: 'Um painel para acompanhar entradas, saídas e produtos com estoque baixo.',
+    summary: 'Veja o que entrou, o que saiu e quais produtos estão perto de acabar.',
     context:
-      'Quais produtos precisam de reposição? Criei este sistema para responder a essa pergunta sem precisar conferir cada item do catálogo.',
+      'Ao abrir o painel, eu queria saber quais produtos precisava repor sem ter que conferir o catálogo inteiro.',
     solution:
-      'A API registra as movimentações e calcula os indicadores a partir do PostgreSQL. O painel exibe os alertas e o usuário também pode consultar o estoque em linguagem natural com o Gemini. As permissões variam conforme o perfil de acesso.',
+      'Criei um painel que destaca os produtos com poucas unidades. A API registra cada entrada e saída no PostgreSQL e calcula o saldo. Também dá para perguntar ao Gemini quanto ainda tem de um produto. Cada pessoa vê o que seu perfil permite.',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Gemini'],
     image: estoque,
     repo: 'controle-estoque-react',
@@ -50,11 +50,11 @@ export const projects: Project[] = [
     category: 'IA e automação',
     kind: 'Assistente de voz',
     summary:
-      'Minha adaptação de um assistente de voz com interface em português e comandos para o computador.',
+      'Um assistente que ouve meus comandos e mostra na tela o que está fazendo.',
     context:
-      'Queria experimentar como um assistente de voz pode mostrar o que está fazendo enquanto conversa comigo. Parti do projeto MARK LVI, de FatihMakes.',
+      'Quando peço algo por voz, quero saber se o assistente me ouviu e qual tarefa está executando. Comecei a adaptar o MARK LVI, de FatihMakes, para acompanhar isso no meu computador.',
     solution:
-      'Na minha versão, trabalho na tradução da interface, no painel em PyQt6 e na apresentação visual do assistente. O projeto integra comandos de voz, ações no computador e diferentes provedores de IA, como Gemini e Ollama.',
+      'Traduzi a interface para o português e trabalhei no painel em PyQt6. Nele, acompanho as ações do JARVIS enquanto conversamos. Posso testar o mesmo comando com Gemini ou Ollama.',
     stack: ['Python', 'PyQt6', 'Gemini', 'Ollama'],
     repo: 'JARVAN',
   },
@@ -63,11 +63,11 @@ export const projects: Project[] = [
     name: 'Motherboard',
     category: 'Web',
     kind: 'Front-end · Projeto em equipe',
-    summary: 'Loja de informática com filtros por categoria e preço, favoritos e checkout simulado.',
+    summary: 'Uma loja de informática onde você pode escolher peças e simular uma compra.',
     context:
-      'No curso técnico, desenvolvemos em equipe uma loja de componentes de computador. O objetivo era construir a jornada de compra, da escolha de uma peça à simulação de pagamento.',
+      'Na FIEB, eu e meus colegas montamos uma loja virtual. Pense em alguém que procura uma placa de vídeo e só pode gastar até certo valor. Como ajudar essa pessoa a encontrar uma opção?',
     solution:
-      'Organizamos o catálogo por categorias e criamos as telas de cadastro, favoritos e carrinho. O checkout apresenta opções de Pix, cartão e boleto sem processar pagamentos reais.',
+      'Ajudei a criar os filtros de categoria e preço, o carrinho e as telas de pagamento. Dá para salvar uma peça nos favoritos e simular a compra com Pix, cartão ou boleto.',
     stack: ['JavaScript', 'Bootstrap', 'HTML', 'CSS', 'Swiper'],
     image: motherboard,
     repo: 'motherboard-ecommerce',
@@ -78,11 +78,11 @@ export const projects: Project[] = [
     name: 'PavPlas',
     category: 'Web',
     kind: 'Projeto em equipe · TCC',
-    summary: 'Catálogo industrial com busca, carrinho de orçamento e área administrativa.',
+    summary: 'Escolha produtos do catálogo da PavPlas e peça um orçamento para todos de uma vez.',
     context:
-      'Em um catálogo estático, cada mudança de produto exige editar o site. No nosso TCC, buscamos facilitar a atualização do catálogo e organizar os pedidos de orçamento.',
+      'Para mudar um produto, era preciso editar o próprio site. No TCC, nosso grupo quis dar à equipe da PavPlas uma forma de cuidar do catálogo e acompanhar os pedidos de orçamento.',
     solution:
-      'Trabalhei com a equipe no fluxo comercial. O cliente filtra os produtos, reúne os itens no carrinho e solicita um orçamento. Uma API separa a interface em React dos dados em PostgreSQL e a equipe administra o catálogo em uma área autenticada.',
+      'Ajudei a criar as telas que o cliente usa para pedir um orçamento. Ele filtra os produtos, escolhe as quantidades e revisa o pedido antes de enviar. A equipe recebe a solicitação na área administrativa. Uma API liga as telas em React ao PostgreSQL.',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Supabase'],
   },
   {
@@ -91,11 +91,11 @@ export const projects: Project[] = [
     name: 'Ofertas no WhatsApp',
     category: 'IA e automação',
     kind: 'Automação de vendas',
-    summary: 'Fluxo que agenda ofertas e interrompe o envio quando o produto fica indisponível.',
+    summary: 'A oferta só vai para o grupo se ainda houver estoque na hora do envio.',
     context:
-      'Divulgar ofertas manualmente exige repetir o mesmo trabalho ao longo do dia. E, se o produto acabar, é preciso lembrar de suspender a divulgação.',
+      'Entre agendar uma oferta e mandar a mensagem, a última unidade pode ser vendida. Eu queria evitar que alguém recebesse um anúncio e só descobrisse na hora da compra que o produto acabou.',
     solution:
-      'O n8n consulta a disponibilidade antes de montar a mensagem com imagem, preço e descrição. A Evolution API faz o envio aos grupos configurados. O fluxo roda em contêineres Docker.',
+      'Montei um fluxo no n8n que consulta o estoque na hora do envio. Se ainda houver unidades, ele reúne foto, preço e descrição e envia a oferta aos grupos pela Evolution API. Se o estoque zerou, o fluxo para ali. Uso Docker para rodar os serviços.',
     stack: ['n8n', 'Docker', 'PostgreSQL', 'Redis', 'Evolution API'],
     repo: 'projeto-n8n-automacao-vendas',
   },
@@ -104,11 +104,11 @@ export const projects: Project[] = [
     name: 'Password Game',
     category: 'Java',
     kind: 'Aplicação desktop',
-    summary: 'Jogo em Java no qual cada nova regra torna mais difícil criar uma senha válida.',
+    summary: 'Cada vez que você acerta a senha, aparece mais uma regra.',
     context:
-      'Usei um jogo de lógica para praticar programação orientada a objetos e manipulação de texto. O desafio é satisfazer a regra nova sem quebrar as anteriores.',
+      'Queria praticar Java e orientação a objetos com um jogo. A graça é que uma letra pode resolver a regra mais recente e, ao mesmo tempo, estragar uma que você já tinha cumprido.',
     solution:
-      'A cada edição, o programa verifica as condições ativas. A interface em Swing destaca os requisitos atendidos e mostra o que ainda precisa mudar para avançar.',
+      'Programei o jogo para conferir todas as regras a cada tecla. Na tela que fiz com Swing, você vê na hora quais regras a senha já cumpre e o que precisa ajustar.',
     stack: ['Java', 'Swing', 'POO'],
     image: password,
     repo: 'password-game',
